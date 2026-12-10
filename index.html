@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STREET.SHOP (ST.SHOP) — Актуальное наличие | Отправка: Тюмень</title>
+  <title>STREET.SHOP (ST.SHOP) — Вещи в наличии</title>
   <style>
     :root {
       --bg: #09090d;
@@ -38,7 +38,7 @@
     .marquee-track {
       display: inline-flex;
       gap: 26px;
-      animation: slide 24s linear infinite;
+      animation: slide 26s linear infinite;
     }
     @keyframes slide {
       0% { transform: translateX(0); }
@@ -48,12 +48,12 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(9, 9, 13, 0.92);
+      background: rgba(9, 9, 13, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
       padding: 12px 16px;
       display: flex;
@@ -70,9 +70,9 @@
       color: var(--text);
     }
     .logo-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       color: #09090b;
       font-weight: 900;
@@ -89,15 +89,6 @@
       padding: 2px 7px;
       border-radius: 99px;
       margin-left: 5px;
-    }
-    .city-badge {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #bae6fd;
-      padding: 6px 12px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 600;
     }
     .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
@@ -123,26 +114,31 @@
       border-color: var(--accent);
     }
     .btn-accent:hover { background: #cbff5e; }
-    .wrap { max-width: 1320px; margin: 0 auto; padding: 22px 16px 64px; }
+    .wrap { max-width: 1340px; margin: 0 auto; padding: 22px 16px 64px; }
     .hero {
       background: linear-gradient(145deg, #161620, #0e0e14);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 28px 24px;
-      margin-bottom: 22px;
+      padding: 26px 24px;
+      margin-bottom: 18px;
       display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
+      grid-template-columns: 1.35fr 0.85fr;
       gap: 20px;
       align-items: center;
-      animation: fadeUp 0.5s ease both;
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(184, 255, 44, 0.12);
+      border: 1px solid rgba(184, 255, 44, 0.35);
+      color: var(--accent);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
     }
     .hero h1 { font-size: clamp(24px, 4vw, 38px); font-weight: 900; line-height: 1.15; margin: 10px 0; }
     .hero h1 span { color: var(--accent); }
-    .hero p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .hero p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .stat {
       background: rgba(255, 255, 255, 0.03);
@@ -153,6 +149,39 @@
     }
     .stat-v { font-size: 21px; font-weight: 900; color: var(--accent); }
     .stat-l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Instruction Banner for Telegram Search */
+    .how-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .how-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #bae6fd;
+      margin-bottom: 4px;
+    }
+    .how-text {
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .how-text code {
+      background: rgba(184, 255, 44, 0.18);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-family: inherit;
+    }
+
     .controls {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -175,7 +204,7 @@
       cursor: pointer;
     }
     .tab.active { background: var(--accent); color: #09090b; border-color: var(--accent); }
-    .filters { display: grid; grid-template-columns: 1.4fr 0.8fr 0.8fr auto; gap: 10px; }
+    .filters { display: grid; grid-template-columns: 1.4fr 0.7fr 0.7fr 0.7fr auto; gap: 10px; }
     .field {
       width: 100%;
       padding: 10px 12px;
@@ -189,7 +218,7 @@
     .field:focus { border-color: var(--accent); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
       gap: 18px;
       margin-bottom: 44px;
     }
@@ -201,7 +230,6 @@
       display: flex;
       flex-direction: column;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      animation: fadeUp 0.35s ease both;
     }
     .card:hover {
       transform: translateY(-5px);
@@ -229,7 +257,7 @@
     }
     .thumb-brand {
       position: absolute;
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 900;
       color: rgba(255, 255, 255, 0.05);
       letter-spacing: 0.06em;
@@ -246,13 +274,14 @@
       gap: 6px;
       z-index: 2;
     }
-    .b-art {
-      background: rgba(9, 9, 13, 0.85);
-      border: 1px solid var(--border);
+    .b-num {
+      background: rgba(9, 9, 13, 0.88);
+      border: 1px solid rgba(184, 255, 44, 0.4);
+      color: var(--accent);
       padding: 4px 9px;
       border-radius: 8px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
     }
     .b-qty {
       background: var(--accent);
@@ -283,11 +312,38 @@
       cursor: pointer;
     }
     .p-btn:hover { background: var(--accent); color: #09090b; border-color: var(--accent); }
-    .body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
-    .meta { display: flex; justify-content: space-between; font-size: 11px; }
+    .body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; gap: 9px; }
+    .meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; }
     .cat { color: var(--accent2); font-weight: 800; text-transform: uppercase; }
-    .city { color: #cbd5e1; font-weight: 600; }
+    .city-pill {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
     .title { font-size: 15px; font-weight: 800; line-height: 1.3; }
+    .num-inline {
+      color: var(--accent);
+      font-weight: 900;
+      margin-right: 4px;
+    }
+    .store-line {
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+    .code-copy {
+      color: var(--accent);
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
     .sizes { display: flex; flex-wrap: wrap; gap: 5px; }
     .chip {
       background: rgba(255, 255, 255, 0.05);
@@ -333,7 +389,7 @@
       bottom: 20px;
       right: 20px;
       left: 20px;
-      max-width: 380px;
+      max-width: 390px;
       margin: 0 auto;
       background: #1b1b24;
       border: 1px solid var(--accent);
@@ -346,7 +402,7 @@
       z-index: 90;
       display: none;
     }
-    @media (max-width: 820px) {
+    @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding: 20px 16px; }
       .filters { grid-template-columns: 1fr; }
     }
@@ -356,13 +412,13 @@
   <div class="marquee">
     <div class="marquee-track">
       <span>STREET.SHOP • ST.SHOP</span><span>•</span>
-      <span>ОТПРАВКА: Г. ТЮМЕНЬ</span><span>•</span>
-      <span>ТОЛЬКО АКТУАЛЬНОЕ НАЛИЧИЕ</span><span>•</span>
+      <span>ВЕЩИ В НАЛИЧИИ STREET.SHOP</span><span>•</span>
+      <span>ПОИСК В ТГ ПО НОМЕРУ ВЕЩИ (#01 — #39)</span><span>•</span>
       <span>ДРОПШИППИНГ / РОЗНИЦА / ОПТ</span><span>•</span>
       <span>TELEGRAM: @STREETshop35</span><span>•</span>
       <span>STREET.SHOP • ST.SHOP</span><span>•</span>
-      <span>ОТПРАВКА: Г. ТЮМЕНЬ</span><span>•</span>
-      <span>ТОЛЬКО АКТУАЛЬНОЕ НАЛИЧИЕ</span><span>•</span>
+      <span>ВЕЩИ В НАЛИЧИИ STREET.SHOP</span><span>•</span>
+      <span>ПОИСК В ТГ ПО НОМЕРУ ВЕЩИ (#01 — #39)</span><span>•</span>
       <span>ДРОПШИППИНГ / РОЗНИЦА / ОПТ</span><span>•</span>
       <span>TELEGRAM: @STREETshop35</span>
     </div>
@@ -374,15 +430,14 @@
         <div class="logo-box">ST</div>
         <div>
           <div class="logo-name">STREET.SHOP <span class="logo-tag">ST.SHOP</span></div>
-          <div style="font-size:11px; color:var(--muted);">Актуальный склад дропшиппинга</div>
+          <div style="font-size:11px; color:var(--muted);">Вещи в наличии • Дропшиппинг</div>
         </div>
       </a>
-      <div class="city-badge">📍 Город отправки: <strong>Тюмень</strong></div>
       <div class="nav-btns">
-        <a href="#catalog" class="btn">Каталог</a>
-        <a href="#table" class="btn">Таблица</a>
-        <button type="button" class="btn" onclick="saveHtml()">💾 Сохранить HTML</button>
-        <a href="https://t.me/STREETshop35" target="_blank" class="btn btn-accent">✈️ @STREETshop35</a>
+        <a href="#catalog" class="btn">Карточки товара</a>
+        <a href="#table" class="btn">Таблица наличия</a>
+        <button type="button" class="btn" onclick="saveHtml()">💾 Сохранить файл</button>
+        <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent">✈️ Канал @STREETshop35</a>
       </div>
     </div>
   </header>
@@ -390,70 +445,2118 @@
   <main class="wrap">
     <section class="hero">
       <div>
-        <span class="city-badge" style="background:rgba(184,255,44,0.12); border-color:rgba(184,255,44,0.35); color:var(--accent);">⚡ Склад в наличии • Тюмень</span>
-        <h1>Наличие склада <span>STREET.SHOP</span></h1>
-        <p>Показаны только товары, которые реально есть в наличии прямо сейчас. Фильтруйте по подразделениям и размерам, скачивайте карточки фото и оформляйте заказ.</p>
+        <span class="hero-tag">⚡ Вещи в наличии STREET.SHOP</span>
+        <h1>Каталог наличия <span>STREET.SHOP</span></h1>
+        <p>Все позиции ниже есть в наличии. У каждого объявления указан город отправки, актуальные размеры и личный номер для быстрого поиска поста с живыми фото в Telegram-канале.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="#catalog" class="btn btn-accent">🔥 Смотреть каталог</a>
+          <a href="#catalog" class="btn btn-accent">🔥 Смотреть карточки</a>
           <a href="#table" class="btn">📋 Таблица наличия</a>
         </div>
       </div>
       <div class="stats">
-        <div class="stat"><div class="stat-v" id="st-models">39</div><div class="stat-l">Моделей</div></div>
-        <div class="stat"><div class="stat-v" id="st-units">94</div><div class="stat-l">Штук на складе</div></div>
-        <div class="stat"><div class="stat-v" style="color:var(--accent2); font-size:18px;">Тюмень</div><div class="stat-l">Город отправки</div></div>
+        <div class="stat"><div class="stat-v">39</div><div class="stat-l">Моделей в наличии</div></div>
+        <div class="stat"><div class="stat-v">94</div><div class="stat-l">Штук на складе</div></div>
+        <div class="stat"><div class="stat-v" style="color:var(--accent2); font-size:17px;">#01–#39</div><div class="stat-l">Нумерация для ТГ</div></div>
       </div>
+    </section>
+
+    <!-- Инструкция по поиску в Telegram-канале -->
+    <section class="how-box">
+      <div>
+        <div class="how-title">🔎 Как быстро найти живые фото и пост в Telegram-канале STREET.SHOP:</div>
+        <div class="how-text">
+          1. Посмотри номер на карточке товара (например, <code>#01</code>, <code>#07</code> или <code>#38</code>) и нажми на него, чтобы скопировать.<br/>
+          2. Перейди в наш Telegram-канал <a href="https://t.me/STREETshop35" target="_blank" style="color:var(--accent);font-weight:700;">@STREETshop35</a>, нажми на значок лупы (поиск по каналу) и вставь этот номер — сразу откроется нужный пост с фото!
+        </div>
+      </div>
+      <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent">✈️ Открыть @STREETshop35</a>
     </section>
 
     <section id="catalog" class="controls">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div class="tabs" id="tabs">
-          <button type="button" class="tab active" data-cat="all">Все (39)</button>
-          <button type="button" class="tab" data-cat="shoes">👟 Обувь (37)</button>
+          <button type="button" class="tab active" data-cat="all">Все категории (39)</button>
+          <button type="button" class="tab" data-cat="shoes">👟 Обувь / Кроссовки (37)</button>
           <button type="button" class="tab" data-cat="outerwear">🧥 Куртки, бомберы (1)</button>
           <button type="button" class="tab" data-cat="hoodies">👕 Худи (1)</button>
           <button type="button" class="tab" data-cat="tees">🩳 Футболки (0)</button>
         </div>
-        <div style="font-size:12px; color:var(--muted);">Показано: <strong id="vis-cnt" style="color:var(--accent);">39</strong></div>
+        <div style="font-size:12px; color:var(--muted);">Показано карточек: <strong id="vis-cnt" style="color:var(--accent);">39</strong></div>
       </div>
       <div class="filters">
-        <input id="q" class="field" placeholder="🔍 Поиск по названию или артикулу..." />
+        <input id="q" class="field" placeholder="🔍 Поиск по номеру (#05), названию (Dunk) или артикулу..." />
+        <select id="city-f" class="field">
+          <option value="all">📍 Все города отправки</option>
+          <option value="Тюмень">📍 Город: Тюмень</option>
+        </select>
         <select id="sz" class="field"><option value="all">📏 Все размеры</option></select>
         <select id="srt" class="field">
-          <option value="def">↕️ По умолчанию</option>
-          <option value="asc">💰 Дешевле</option>
-          <option value="desc">💎 Дороже</option>
+          <option value="def">↕️ По номеру (#01 → #39)</option>
+          <option value="asc">💰 Сначала дешевле</option>
+          <option value="desc">💎 Сначала дороже</option>
           <option value="qty">📦 Больше штук</option>
         </select>
         <button type="button" class="btn" onclick="resetAll()">Сбросить</button>
       </div>
     </section>
 
-    <section class="grid" id="grid"></section>
+    <!-- Карточки товаров (уже встроены прямо в HTML, поэтому откроются на любом ПК и телефоне!) -->
+    <section class="grid" id="grid">
 
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="1" data-price="3000" data-qty="1" data-sizes="45" data-search="#01 1 vans sk-8 hi mte-3 gore-tex арт. 48 обувь / кроссовки тюмень 45">
+        <div class="thumb" style="--glow:#ef444433" onclick="downloadPhoto(1)">
+          <div class="thumb-brand">VANS</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#27272a" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#ef4444"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#01 • Арт. 48</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(1)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(1)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#01</span> Vans SK-8 Hi MTE-3 Gore-Tex</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#01')" title="Нажми, чтобы скопировать номер">#01</span></div>
+          <div class="sizes"><span class="chip">45 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">3000 ₽</div>
+              <div class="opt">ОПТ: 2800 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/594" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="2" data-price="3400" data-qty="5" data-sizes="41, 42, 43, 44, 45" data-search="#02 2 balenciaga arena high арт. 49 обувь / кроссовки тюмень 41, 42, 43, 44, 45">
+        <div class="thumb" style="--glow:#a1a1aa33" onclick="downloadPhoto(2)">
+          <div class="thumb-brand">BALENCIAGA</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#18181b" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#a1a1aa"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#02 • Арт. 49</span>
+            <span class="b-qty">В наличии: 5 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(2)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(2)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#02</span> Balenciaga Arena High</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#02')" title="Нажми, чтобы скопировать номер">#02</span></div>
+          <div class="sizes"><span class="chip">41 <b>1 шт.</b></span><span class="chip">42 <b>1 шт.</b></span><span class="chip">43 <b>1 шт.</b></span><span class="chip">44 <b>1 шт.</b></span><span class="chip">45 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">3400 ₽</div>
+              <div class="opt">ОПТ: 3200 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/613" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="3" data-price="2900" data-qty="11" data-sizes="37,37.5,38,38,38,39,40,40.5,41,42,45" data-search="#03 3 puma speedcat og арт. 20 обувь / кроссовки тюмень 37,37.5,38,38,38,39,40,40.5,41,42,45">
+        <div class="thumb" style="--glow:#f8fafc33" onclick="downloadPhoto(3)">
+          <div class="thumb-brand">PUMA</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#dc2626" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#f8fafc"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#03 • Арт. 20</span>
+            <span class="b-qty">В наличии: 11 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(3)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(3)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#03</span> Puma Speedcat OG</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#03')" title="Нажми, чтобы скопировать номер">#03</span></div>
+          <div class="sizes"><span class="chip">37 <b>1 шт.</b></span><span class="chip">37.5 <b>1 шт.</b></span><span class="chip">38 <b>3 шт.</b></span><span class="chip">39 <b>1 шт.</b></span><span class="chip">40 <b>1 шт.</b></span><span class="chip">40.5 <b>1 шт.</b></span><span class="chip">41 <b>1 шт.</b></span><span class="chip">42 <b>1 шт.</b></span><span class="chip">45 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2900 ₽</div>
+              <div class="opt">ОПТ: 2700 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/499" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="4" data-price="1490" data-qty="5" data-sizes="41, 41, 43, 44, 44" data-search="#04 4 nike air force 1 low арт. 38 обувь / кроссовки тюмень 41, 41, 43, 44, 44">
+        <div class="thumb" style="--glow:#38bdf833" onclick="downloadPhoto(4)">
+          <div class="thumb-brand">NIKE</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#e2e8f0" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#38bdf8"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#04 • Арт. 38</span>
+            <span class="b-qty">В наличии: 5 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(4)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(4)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#04</span> Nike Air Force 1 Low</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#04')" title="Нажми, чтобы скопировать номер">#04</span></div>
+          <div class="sizes"><span class="chip">41 <b>2 шт.</b></span><span class="chip">43 <b>1 шт.</b></span><span class="chip">44 <b>2 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">1490 ₽</div>
+              <div class="opt">ОПТ: 1290 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/490" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="5" data-price="1900" data-qty="8" data-sizes="36,37,37,38,38,39,39,41" data-search="#05 5 dr martens 2976 chelsea арт. 37 обувь / кроссовки тюмень 36,37,37,38,38,39,39,41">
+        <div class="thumb" style="--glow:#facc1533" onclick="downloadPhoto(5)">
+          <div class="thumb-brand">DR. MARTENS</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#18181b" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#facc15"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#05 • Арт. 37</span>
+            <span class="b-qty">В наличии: 8 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(5)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(5)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#05</span> Dr Martens 2976 Chelsea</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#05')" title="Нажми, чтобы скопировать номер">#05</span></div>
+          <div class="sizes"><span class="chip">36 <b>1 шт.</b></span><span class="chip">37 <b>2 шт.</b></span><span class="chip">38 <b>2 шт.</b></span><span class="chip">39 <b>2 шт.</b></span><span class="chip">41 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">1900 ₽</div>
+              <div class="opt">ОПТ: 1700 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/518" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="6" data-price="4000" data-qty="5" data-sizes="42, 43, 44, 44, 45" data-search="#06 6 timberland premium 6 inch арт. 33 обувь / кроссовки тюмень 42, 43, 44, 44, 45">
+        <div class="thumb" style="--glow:#fbbf2433" onclick="downloadPhoto(6)">
+          <div class="thumb-brand">TIMBERLAND</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#d97706" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#fbbf24"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#06 • Арт. 33</span>
+            <span class="b-qty">В наличии: 5 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(6)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(6)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#06</span> Timberland Premium 6 Inch</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#06')" title="Нажми, чтобы скопировать номер">#06</span></div>
+          <div class="sizes"><span class="chip">42 <b>1 шт.</b></span><span class="chip">43 <b>1 шт.</b></span><span class="chip">44 <b>2 шт.</b></span><span class="chip">45 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">4000 ₽</div>
+              <div class="opt">ОПТ: 3800 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/376" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="7" data-price="2900" data-qty="4" data-sizes="41, 42, 43, 44" data-search="#07 7 nike sb dunk low арт. 32 обувь / кроссовки тюмень 41, 42, 43, 44">
+        <div class="thumb" style="--glow:#f8fafc33" onclick="downloadPhoto(7)">
+          <div class="thumb-brand">NIKE SB</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#3b82f6" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#f8fafc"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#07 • Арт. 32</span>
+            <span class="b-qty">В наличии: 4 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(7)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(7)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#07</span> Nike SB Dunk Low</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#07')" title="Нажми, чтобы скопировать номер">#07</span></div>
+          <div class="sizes"><span class="chip">41 <b>1 шт.</b></span><span class="chip">42 <b>1 шт.</b></span><span class="chip">43 <b>1 шт.</b></span><span class="chip">44 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2900 ₽</div>
+              <div class="opt">ОПТ: 2700 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/349" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="8" data-price="2700" data-qty="5" data-sizes="37, 38.5, 39, 40, 40.5" data-search="#08 8 nike air jordan 1 low арт. 31 обувь / кроссовки тюмень 37, 38.5, 39, 40, 40.5">
+        <div class="thumb" style="--glow:#f8fafc33" onclick="downloadPhoto(8)">
+          <div class="thumb-brand">JORDAN</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#ef4444" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#f8fafc"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#08 • Арт. 31</span>
+            <span class="b-qty">В наличии: 5 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(8)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(8)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#08</span> Nike Air Jordan 1 Low</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#08')" title="Нажми, чтобы скопировать номер">#08</span></div>
+          <div class="sizes"><span class="chip">37 <b>1 шт.</b></span><span class="chip">38.5 <b>1 шт.</b></span><span class="chip">39 <b>1 шт.</b></span><span class="chip">40 <b>1 шт.</b></span><span class="chip">40.5 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2700 ₽</div>
+              <div class="opt">ОПТ: 2500 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/340" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="9" data-price="3500" data-qty="1" data-sizes="45" data-search="#09 9 numeris арт. 30 обувь / кроссовки тюмень 45">
+        <div class="thumb" style="--glow:#b8ff2c33" onclick="downloadPhoto(9)">
+          <div class="thumb-brand">NUMERIS</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#27272a" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#b8ff2c"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#09 • Арт. 30</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(9)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(9)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#09</span> Numeris</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#09')" title="Нажми, чтобы скопировать номер">#09</span></div>
+          <div class="sizes"><span class="chip">45 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">3500 ₽</div>
+              <div class="opt">ОПТ: 3300 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/331" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="10" data-price="2800" data-qty="4" data-sizes="44, 44, 45, 45" data-search="#10 10 nike sb dunk low white gum арт. 5 обувь / кроссовки тюмень 44, 44, 45, 45">
+        <div class="thumb" style="--glow:#d9770633" onclick="downloadPhoto(10)">
+          <div class="thumb-brand">NIKE SB</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#f8fafc" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#d97706"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#10 • Арт. 5</span>
+            <span class="b-qty">В наличии: 4 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(10)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(10)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#10</span> Nike SB Dunk Low White Gum</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#10')" title="Нажми, чтобы скопировать номер">#10</span></div>
+          <div class="sizes"><span class="chip">44 <b>2 шт.</b></span><span class="chip">45 <b>2 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2800 ₽</div>
+              <div class="opt">ОПТ: 2700 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/440" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="11" data-price="2400" data-qty="2" data-sizes="41, 42" data-search="#11 11 new balance 530 арт. 3 обувь / кроссовки тюмень 41, 42">
+        <div class="thumb" style="--glow:#38bdf833" onclick="downloadPhoto(11)">
+          <div class="thumb-brand">NEW BALANCE</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#cbd5e1" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#38bdf8"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#11 • Арт. 3</span>
+            <span class="b-qty">В наличии: 2 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(11)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(11)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#11</span> New Balance 530</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#11')" title="Нажми, чтобы скопировать номер">#11</span></div>
+          <div class="sizes"><span class="chip">41 <b>1 шт.</b></span><span class="chip">42 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2400 ₽</div>
+              <div class="opt">ОПТ: 2300 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/457" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="12" data-price="2700" data-qty="1" data-sizes="44" data-search="#12 12 nike air jordan 1 x travis scott арт. 18 обувь / кроссовки тюмень 44">
+        <div class="thumb" style="--glow:#f5f5f433" onclick="downloadPhoto(12)">
+          <div class="thumb-brand">TRAVIS x AJ1</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#92400e" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#f5f5f4"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#12 • Арт. 18</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(12)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(12)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#12</span> Nike Air Jordan 1 x Travis Scott</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#12')" title="Нажми, чтобы скопировать номер">#12</span></div>
+          <div class="sizes"><span class="chip">44 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2700 ₽</div>
+              <div class="opt">ОПТ: 2500 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/448" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="13" data-price="2600" data-qty="3" data-sizes="41, 43, 44" data-search="#13 13 adidas samba og арт. 27 обувь / кроссовки тюмень 41, 43, 44">
+        <div class="thumb" style="--glow:#27272a33" onclick="downloadPhoto(13)">
+          <div class="thumb-brand">ADIDAS</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#f8fafc" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#27272a"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#13 • Арт. 27</span>
+            <span class="b-qty">В наличии: 3 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(13)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(13)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#13</span> Adidas Samba OG</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#13')" title="Нажми, чтобы скопировать номер">#13</span></div>
+          <div class="sizes"><span class="chip">41 <b>1 шт.</b></span><span class="chip">43 <b>1 шт.</b></span><span class="chip">44 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2600 ₽</div>
+              <div class="opt">ОПТ: 2400 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/430" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="14" data-price="2700" data-qty="1" data-sizes="41" data-search="#14 14 numeris арт. 24 обувь / кроссовки тюмень 41">
+        <div class="thumb" style="--glow:#38bdf833" onclick="downloadPhoto(14)">
+          <div class="thumb-brand">NUMERIS</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#3f3f46" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#38bdf8"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#14 • Арт. 24</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(14)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(14)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#14</span> Numeris</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#14')" title="Нажми, чтобы скопировать номер">#14</span></div>
+          <div class="sizes"><span class="chip">41 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2700 ₽</div>
+              <div class="opt">ОПТ: 2500 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/421" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="15" data-price="3000" data-qty="1" data-sizes="40" data-search="#15 15 golden goose арт. 13 обувь / кроссовки тюмень 40">
+        <div class="thumb" style="--glow:#eab30833" onclick="downloadPhoto(15)">
+          <div class="thumb-brand">GOLDEN GOOSE</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#e4e4e7" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#eab308"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#15 • Арт. 13</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(15)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(15)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#15</span> Golden Goose</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#15')" title="Нажми, чтобы скопировать номер">#15</span></div>
+          <div class="sizes"><span class="chip">40 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">3000 ₽</div>
+              <div class="opt">ОПТ: 2900 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="16" data-price="3000" data-qty="1" data-sizes="45" data-search="#16 16 asics gel-nyc арт. 14 обувь / кроссовки тюмень 45">
+        <div class="thumb" style="--glow:#b8ff2c33" onclick="downloadPhoto(16)">
+          <div class="thumb-brand">ASICS</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#94a3b8" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#b8ff2c"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#16 • Арт. 14</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(16)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(16)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#16</span> Asics Gel-NYC</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#16')" title="Нажми, чтобы скопировать номер">#16</span></div>
+          <div class="sizes"><span class="chip">45 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">3000 ₽</div>
+              <div class="opt">ОПТ: 2900 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="17" data-price="3000" data-qty="1" data-sizes="36" data-search="#17 17 new balance 204l арт. 15 обувь / кроссовки тюмень 36">
+        <div class="thumb" style="--glow:#64748b33" onclick="downloadPhoto(17)">
+          <div class="thumb-brand">NEW BALANCE</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#cbd5e1" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#64748b"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#17 • Арт. 15</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(17)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(17)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#17</span> New Balance 204L</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#17')" title="Нажми, чтобы скопировать номер">#17</span></div>
+          <div class="sizes"><span class="chip">36 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">3000 ₽</div>
+              <div class="opt">ОПТ: 2900 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="18" data-price="2700" data-qty="1" data-sizes="38" data-search="#18 18 nike air jordan 1 x travis scott арт. 19 обувь / кроссовки тюмень 38">
+        <div class="thumb" style="--glow:#fef3c733" onclick="downloadPhoto(18)">
+          <div class="thumb-brand">TRAVIS x AJ1</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#57534e" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#fef3c7"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#18 • Арт. 19</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(18)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(18)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#18</span> Nike Air Jordan 1 x Travis Scott</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#18')" title="Нажми, чтобы скопировать номер">#18</span></div>
+          <div class="sizes"><span class="chip">38 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2700 ₽</div>
+              <div class="opt">ОПТ: 2500 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/134" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="19" data-price="2500" data-qty="1" data-sizes="39" data-search="#19 19 nike air jordan 1 low арт. 21 обувь / кроссовки тюмень 39">
+        <div class="thumb" style="--glow:#38bdf833" onclick="downloadPhoto(19)">
+          <div class="thumb-brand">JORDAN</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#27272a" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#38bdf8"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#19 • Арт. 21</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(19)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(19)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#19</span> Nike Air Jordan 1 Low</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#19')" title="Нажми, чтобы скопировать номер">#19</span></div>
+          <div class="sizes"><span class="chip">39 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2500 ₽</div>
+              <div class="opt">ОПТ: 2300 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="20" data-price="3000" data-qty="1" data-sizes="44" data-search="#20 20 nike vomero 5 арт. 22 обувь / кроссовки тюмень 44">
+        <div class="thumb" style="--glow:#22c55e33" onclick="downloadPhoto(20)">
+          <div class="thumb-brand">NIKE</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#d4d4d8" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#22c55e"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#20 • Арт. 22</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(20)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(20)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#20</span> Nike Vomero 5</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#20')" title="Нажми, чтобы скопировать номер">#20</span></div>
+          <div class="sizes"><span class="chip">44 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">3000 ₽</div>
+              <div class="opt">ОПТ: 2800 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="21" data-price="4000" data-qty="1" data-sizes="45" data-search="#21 21 raf simons antei runner арт. 25 обувь / кроссовки тюмень 45">
+        <div class="thumb" style="--glow:#f43f5e33" onclick="downloadPhoto(21)">
+          <div class="thumb-brand">RAF SIMONS</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#27272a" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#f43f5e"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#21 • Арт. 25</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(21)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(21)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#21</span> Raf Simons Antei Runner</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#21')" title="Нажми, чтобы скопировать номер">#21</span></div>
+          <div class="sizes"><span class="chip">45 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">4000 ₽</div>
+              <div class="opt">ОПТ: 3800 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="22" data-price="3000" data-qty="1" data-sizes="45" data-search="#22 22 tabi арт. 28 обувь / кроссовки тюмень 45">
+        <div class="thumb" style="--glow:#e4e4e733" onclick="downloadPhoto(22)">
+          <div class="thumb-brand">MAISON TABI</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#18181b" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#e4e4e7"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#22 • Арт. 28</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(22)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(22)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#22</span> Tabi</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#22')" title="Нажми, чтобы скопировать номер">#22</span></div>
+          <div class="sizes"><span class="chip">45 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">3000 ₽</div>
+              <div class="opt">ОПТ: 2800 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="23" data-price="2400" data-qty="2" data-sizes="43, 44" data-search="#23 23 nike air force 1 low арт. 2 обувь / кроссовки тюмень 43, 44">
+        <div class="thumb" style="--glow:#a1a1aa33" onclick="downloadPhoto(23)">
+          <div class="thumb-brand">NIKE</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#f8fafc" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#a1a1aa"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#23 • Арт. 2</span>
+            <span class="b-qty">В наличии: 2 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(23)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(23)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#23</span> Nike Air Force 1 Low</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#23')" title="Нажми, чтобы скопировать номер">#23</span></div>
+          <div class="sizes"><span class="chip">43 <b>1 шт.</b></span><span class="chip">44 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2400 ₽</div>
+              <div class="opt">ОПТ: 2000 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/59" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="24" data-price="2600" data-qty="1" data-sizes="43" data-search="#24 24 nike air force 1 low арт. 4 обувь / кроссовки тюмень 43">
+        <div class="thumb" style="--glow:#f8fafc33" onclick="downloadPhoto(24)">
+          <div class="thumb-brand">NIKE</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#27272a" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#f8fafc"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#24 • Арт. 4</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(24)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(24)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#24</span> Nike Air Force 1 Low</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#24')" title="Нажми, чтобы скопировать номер">#24</span></div>
+          <div class="sizes"><span class="chip">43 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2600 ₽</div>
+              <div class="opt">ОПТ: 2500 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="25" data-price="3000" data-qty="2" data-sizes="44, 45" data-search="#25 25 nike sb dunk low арт. 11 обувь / кроссовки тюмень 44, 45">
+        <div class="thumb" style="--glow:#f8fafc33" onclick="downloadPhoto(25)">
+          <div class="thumb-brand">NIKE SB</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#22c55e" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#f8fafc"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#25 • Арт. 11</span>
+            <span class="b-qty">В наличии: 2 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(25)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(25)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#25</span> Nike SB Dunk Low</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#25')" title="Нажми, чтобы скопировать номер">#25</span></div>
+          <div class="sizes"><span class="chip">44 <b>1 шт.</b></span><span class="chip">45 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">3000 ₽</div>
+              <div class="opt">ОПТ: 2900 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="26" data-price="2700" data-qty="2" data-sizes="39, 44" data-search="#26 26 nike air jordan 1 low арт. 6 обувь / кроссовки тюмень 39, 44">
+        <div class="thumb" style="--glow:#f8fafc33" onclick="downloadPhoto(26)">
+          <div class="thumb-brand">JORDAN</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#2563eb" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#f8fafc"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#26 • Арт. 6</span>
+            <span class="b-qty">В наличии: 2 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(26)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(26)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#26</span> Nike Air Jordan 1 Low</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#26')" title="Нажми, чтобы скопировать номер">#26</span></div>
+          <div class="sizes"><span class="chip">39 <b>1 шт.</b></span><span class="chip">44 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2700 ₽</div>
+              <div class="opt">ОПТ: 2600 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/105" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="27" data-price="2900" data-qty="1" data-sizes="40" data-search="#27 27 puma speedcat og арт. 36 обувь / кроссовки тюмень 40">
+        <div class="thumb" style="--glow:#f8fafc33" onclick="downloadPhoto(27)">
+          <div class="thumb-brand">PUMA</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#27272a" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#f8fafc"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#27 • Арт. 36</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(27)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(27)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#27</span> Puma Speedcat OG</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#27')" title="Нажми, чтобы скопировать номер">#27</span></div>
+          <div class="sizes"><span class="chip">40 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2900 ₽</div>
+              <div class="opt">ОПТ: 2700 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="28" data-price="2900" data-qty="1" data-sizes="43" data-search="#28 28 new balance 1000 арт. 37 обувь / кроссовки тюмень 43">
+        <div class="thumb" style="--glow:#38bdf833" onclick="downloadPhoto(28)">
+          <div class="thumb-brand">NEW BALANCE</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#a1a1aa" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#38bdf8"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#28 • Арт. 37</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(28)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(28)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#28</span> New Balance 1000</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#28')" title="Нажми, чтобы скопировать номер">#28</span></div>
+          <div class="sizes"><span class="chip">43 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2900 ₽</div>
+              <div class="opt">ОПТ: 2700 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="29" data-price="3100" data-qty="1" data-sizes="44" data-search="#29 29 converse x feng chen wang арт. 41 обувь / кроссовки тюмень 44">
+        <div class="thumb" style="--glow:#27272a33" onclick="downloadPhoto(29)">
+          <div class="thumb-brand">CONVERSE</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#f4f4f5" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#27272a"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#29 • Арт. 41</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(29)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(29)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#29</span> Converse x Feng Chen Wang</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#29')" title="Нажми, чтобы скопировать номер">#29</span></div>
+          <div class="sizes"><span class="chip">44 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">3100 ₽</div>
+              <div class="opt">ОПТ: 2900 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="30" data-price="2900" data-qty="2" data-sizes="41, 42" data-search="#30 30 nike air force 1 high с мехом арт. 42 обувь / кроссовки тюмень 41, 42">
+        <div class="thumb" style="--glow:#d6d3d133" onclick="downloadPhoto(30)">
+          <div class="thumb-brand">NIKE WINTER</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#f5f5f4" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#d6d3d1"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#30 • Арт. 42</span>
+            <span class="b-qty">В наличии: 2 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(30)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(30)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#30</span> Nike Air Force 1 High С Мехом</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#30')" title="Нажми, чтобы скопировать номер">#30</span></div>
+          <div class="sizes"><span class="chip">41 <b>1 шт.</b></span><span class="chip">42 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2900 ₽</div>
+              <div class="opt">ОПТ: 2700 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/603" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="31" data-price="3000" data-qty="1" data-sizes="45" data-search="#31 31 new balance 1906r арт. 43 обувь / кроссовки тюмень 45">
+        <div class="thumb" style="--glow:#b8ff2c33" onclick="downloadPhoto(31)">
+          <div class="thumb-brand">NEW BALANCE</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#e4e4e7" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#b8ff2c"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#31 • Арт. 43</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(31)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(31)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#31</span> New Balance 1906R</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#31')" title="Нажми, чтобы скопировать номер">#31</span></div>
+          <div class="sizes"><span class="chip">45 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">3000 ₽</div>
+              <div class="opt">ОПТ: 2800 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="32" data-price="900" data-qty="9" data-sizes="37,37,38,38,39,39,39,40,41" data-search="#32 32 new balance 204l type арт. 44 обувь / кроссовки тюмень 37,37,38,38,39,39,39,40,41">
+        <div class="thumb" style="--glow:#f8fafc33" onclick="downloadPhoto(32)">
+          <div class="thumb-brand">NEW BALANCE</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#94a3b8" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#f8fafc"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#32 • Арт. 44</span>
+            <span class="b-qty">В наличии: 9 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(32)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(32)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#32</span> New Balance 204L Type</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#32')" title="Нажми, чтобы скопировать номер">#32</span></div>
+          <div class="sizes"><span class="chip">37 <b>2 шт.</b></span><span class="chip">38 <b>2 шт.</b></span><span class="chip">39 <b>3 шт.</b></span><span class="chip">40 <b>1 шт.</b></span><span class="chip">41 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">900 ₽</div>
+              <div class="opt">ОПТ: 700 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="33" data-price="6000" data-qty="1" data-sizes="38" data-search="#33 33 giuseppe zanotti арт. 50 обувь / кроссовки тюмень 38">
+        <div class="thumb" style="--glow:#eab30833" onclick="downloadPhoto(33)">
+          <div class="thumb-brand">ZANOTTI</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#18181b" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#eab308"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#33 • Арт. 50</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(33)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(33)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#33</span> Giuseppe Zanotti</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#33')" title="Нажми, чтобы скопировать номер">#33</span></div>
+          <div class="sizes"><span class="chip">38 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">6000 ₽</div>
+              <div class="opt">ОПТ: 5800 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="34" data-price="3000" data-qty="1" data-sizes="43" data-search="#34 34 maison margiela future арт. 51 обувь / кроссовки тюмень 43">
+        <div class="thumb" style="--glow:#ef444433" onclick="downloadPhoto(34)">
+          <div class="thumb-brand">MARGIELA</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#27272a" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#ef4444"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#34 • Арт. 51</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(34)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(34)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#34</span> Maison Margiela Future</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#34')" title="Нажми, чтобы скопировать номер">#34</span></div>
+          <div class="sizes"><span class="chip">43 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">3000 ₽</div>
+              <div class="opt">ОПТ: 2800 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="35" data-price="2900" data-qty="1" data-sizes="39" data-search="#35 35 demonia type арт. 53 обувь / кроссовки тюмень 39">
+        <div class="thumb" style="--glow:#a855f733" onclick="downloadPhoto(35)">
+          <div class="thumb-brand">DEMONIA</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#18181b" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#a855f7"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#35 • Арт. 53</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(35)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(35)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#35</span> Demonia Type</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#35')" title="Нажми, чтобы скопировать номер">#35</span></div>
+          <div class="sizes"><span class="chip">39 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2900 ₽</div>
+              <div class="opt">ОПТ: 2700 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="36" data-price="2900" data-qty="1" data-sizes="37" data-search="#36 36 valentino арт. 54 обувь / кроссовки тюмень 37">
+        <div class="thumb" style="--glow:#ef444433" onclick="downloadPhoto(36)">
+          <div class="thumb-brand">VALENTINO</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#f8fafc" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#ef4444"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#36 • Арт. 54</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(36)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(36)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#36</span> Valentino</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#36')" title="Нажми, чтобы скопировать номер">#36</span></div>
+          <div class="sizes"><span class="chip">37 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2900 ₽</div>
+              <div class="opt">ОПТ: 2700 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="shoes" data-city="Тюмень" data-num="37" data-price="4000" data-qty="1" data-sizes="41" data-search="#37 37 isabel marant белые арт. 47 обувь / кроссовки тюмень 41">
+        <div class="thumb" style="--glow:#e2e8f033" onclick="downloadPhoto(37)">
+          <div class="thumb-brand">ISABEL MARANT</div>
+          <svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="#ffffff" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="#e2e8f0"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#37 • Арт. 47</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(37)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(37)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Обувь / Кроссовки</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#37</span> Isabel Marant Белые</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#37')" title="Нажми, чтобы скопировать номер">#37</span></div>
+          <div class="sizes"><span class="chip">41 <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">4000 ₽</div>
+              <div class="opt">ОПТ: 3800 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/583" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="outerwear" data-city="Тюмень" data-num="38" data-price="5300" data-qty="1" data-sizes="S" data-search="#38 38 бомбер vetements pentagram total fck darkness арт. 46 куртки, бомберы тюмень s">
+        <div class="thumb" style="--glow:#ef444433" onclick="downloadPhoto(38)">
+          <div class="thumb-brand">VETEMENTS</div>
+          <svg width="150" height="120" viewBox="0 0 180 140"><path d="M60 15 L120 15 L165 45 L152 112 L130 108 L130 128 L50 128 L50 108 L28 112 L15 45 Z" fill="#18181b" stroke="#ef4444" stroke-width="3"/><line x1="90" y1="15" x2="90" y2="128" stroke="#ef4444" stroke-width="3"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#38 • Арт. 46</span>
+            <span class="b-qty">В наличии: 1 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(38)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(38)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Куртки, бомберы</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#38</span> Бомбер Vetements Pentagram Total Fck Darkness</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#38')" title="Нажми, чтобы скопировать номер">#38</span></div>
+          <div class="sizes"><span class="chip">S <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">5300 ₽</div>
+              <div class="opt">ОПТ: 5100 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/578" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="card" data-cat="hoodies" data-city="Тюмень" data-num="39" data-price="2900" data-qty="2" data-sizes="XL, 2XL" data-search="#39 39 худи saint laurent арт. 8 худи тюмень xl, 2xl">
+        <div class="thumb" style="--glow:#e4e4e733" onclick="downloadPhoto(39)">
+          <div class="thumb-brand">SAINT LAURENT</div>
+          <svg width="150" height="120" viewBox="0 0 180 140"><path d="M62 18 Q90 2 118 18 L162 48 L150 114 L128 110 L128 128 L52 128 L52 110 L30 114 L18 48 Z" fill="#18181b" stroke="#e4e4e7" stroke-width="3"/><rect x="66" y="76" width="48" height="26" rx="5" fill="none" stroke="#b8ff2c" stroke-width="2.5"/></svg>
+          <div class="badges-top">
+            <span class="b-num">#39 • Арт. 8</span>
+            <span class="b-qty">В наличии: 2 шт.</span>
+          </div>
+          <div class="photo-bar" onclick="event.stopPropagation()">
+            <button type="button" class="p-btn" onclick="downloadPhoto(39)">⬇️ Скачать фото</button>
+            <button type="button" class="p-btn" onclick="uploadPhoto(39)">📷 Своё фото</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="cat">Худи</span>
+            <span class="city-pill">📍 Отправка: <strong>Тюмень</strong></span>
+          </div>
+          <div class="title"><span class="num-inline">#39</span> Худи Saint Laurent</div>
+          <div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('#39')" title="Нажми, чтобы скопировать номер">#39</span></div>
+          <div class="sizes"><span class="chip">XL <b>1 шт.</b></span><span class="chip">2XL <b>1 шт.</b></span></div>
+          <div class="foot">
+            <div>
+              <div class="price">2900 ₽</div>
+              <div class="opt">ОПТ: 2700 ₽</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://t.me/desired_drop/391" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>
+              <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+    </section>
+
+    <!-- Таблица наличия -->
     <section id="table">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <div>
-          <h2 style="font-size:20px; font-weight:900;">📋 Таблица наличия (отправка: Тюмень)</h2>
-          <p style="font-size:12px; color:var(--muted);">Все доступные позиции с размерами и количеством</p>
+          <h2 style="font-size:20px; font-weight:900;">📋 Таблица наличия STREET.SHOP</h2>
+          <p style="font-size:12px; color:var(--muted);">Сводная таблица всех позиций в наличии с номерами, городами и размерами</p>
         </div>
-        <button type="button" class="btn btn-accent" onclick="downloadCsv()">⬇️ Скачать CSV</button>
+        <button type="button" class="btn btn-accent" onclick="downloadCsv()">⬇️ Скачать таблицу (CSV)</button>
       </div>
       <div class="tbl-wrap">
         <table>
           <thead>
             <tr>
-              <th>Артикул</th>
-              <th>Подразделение</th>
-              <th>Название</th>
-              <th>Размеры (шт.)</th>
+              <th>№ / Арт.</th>
+              <th>Категория</th>
+              <th>Название товара (STREET.SHOP)</th>
+              <th>Город отправки</th>
+              <th>Размеры в наличии</th>
               <th>Всего</th>
               <th>Цена</th>
-              <th>Отправка</th>
               <th>Фото / Заказ</th>
             </tr>
           </thead>
-          <tbody id="tbody"></tbody>
+          <tbody id="tbody">
+
+      <tr>
+        <td><strong style="color:var(--accent);">#01</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 48)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Vans SK-8 Hi MTE-3 Gore-Tex</strong></td>
+        <td>📍 Тюмень</td>
+        <td>45 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>3000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2800 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(1)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#02</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 49)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Balenciaga Arena High</strong></td>
+        <td>📍 Тюмень</td>
+        <td>41 (1 шт.), 42 (1 шт.), 43 (1 шт.), 44 (1 шт.), 45 (1 шт.)</td>
+        <td><span class="b-qty">5 шт.</span></td>
+        <td><strong>3400 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 3200 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(2)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#03</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 20)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Puma Speedcat OG</strong></td>
+        <td>📍 Тюмень</td>
+        <td>37 (1 шт.), 37.5 (1 шт.), 38 (3 шт.), 39 (1 шт.), 40 (1 шт.), 40.5 (1 шт.), 41 (1 шт.), 42 (1 шт.), 45 (1 шт.)</td>
+        <td><span class="b-qty">11 шт.</span></td>
+        <td><strong>2900 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2700 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(3)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#04</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 38)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike Air Force 1 Low</strong></td>
+        <td>📍 Тюмень</td>
+        <td>41 (2 шт.), 43 (1 шт.), 44 (2 шт.)</td>
+        <td><span class="b-qty">5 шт.</span></td>
+        <td><strong>1490 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 1290 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(4)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#05</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 37)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Dr Martens 2976 Chelsea</strong></td>
+        <td>📍 Тюмень</td>
+        <td>36 (1 шт.), 37 (2 шт.), 38 (2 шт.), 39 (2 шт.), 41 (1 шт.)</td>
+        <td><span class="b-qty">8 шт.</span></td>
+        <td><strong>1900 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 1700 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(5)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#06</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 33)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Timberland Premium 6 Inch</strong></td>
+        <td>📍 Тюмень</td>
+        <td>42 (1 шт.), 43 (1 шт.), 44 (2 шт.), 45 (1 шт.)</td>
+        <td><span class="b-qty">5 шт.</span></td>
+        <td><strong>4000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 3800 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(6)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#07</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 32)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike SB Dunk Low</strong></td>
+        <td>📍 Тюмень</td>
+        <td>41 (1 шт.), 42 (1 шт.), 43 (1 шт.), 44 (1 шт.)</td>
+        <td><span class="b-qty">4 шт.</span></td>
+        <td><strong>2900 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2700 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(7)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#08</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 31)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike Air Jordan 1 Low</strong></td>
+        <td>📍 Тюмень</td>
+        <td>37 (1 шт.), 38.5 (1 шт.), 39 (1 шт.), 40 (1 шт.), 40.5 (1 шт.)</td>
+        <td><span class="b-qty">5 шт.</span></td>
+        <td><strong>2700 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2500 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(8)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#09</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 30)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Numeris</strong></td>
+        <td>📍 Тюмень</td>
+        <td>45 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>3500 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 3300 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(9)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#10</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 5)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike SB Dunk Low White Gum</strong></td>
+        <td>📍 Тюмень</td>
+        <td>44 (2 шт.), 45 (2 шт.)</td>
+        <td><span class="b-qty">4 шт.</span></td>
+        <td><strong>2800 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2700 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(10)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#11</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 3)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>New Balance 530</strong></td>
+        <td>📍 Тюмень</td>
+        <td>41 (1 шт.), 42 (1 шт.)</td>
+        <td><span class="b-qty">2 шт.</span></td>
+        <td><strong>2400 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2300 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(11)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#12</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 18)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike Air Jordan 1 x Travis Scott</strong></td>
+        <td>📍 Тюмень</td>
+        <td>44 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>2700 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2500 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(12)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#13</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 27)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Adidas Samba OG</strong></td>
+        <td>📍 Тюмень</td>
+        <td>41 (1 шт.), 43 (1 шт.), 44 (1 шт.)</td>
+        <td><span class="b-qty">3 шт.</span></td>
+        <td><strong>2600 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2400 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(13)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#14</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 24)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Numeris</strong></td>
+        <td>📍 Тюмень</td>
+        <td>41 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>2700 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2500 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(14)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#15</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 13)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Golden Goose</strong></td>
+        <td>📍 Тюмень</td>
+        <td>40 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>3000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2900 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(15)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#16</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 14)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Asics Gel-NYC</strong></td>
+        <td>📍 Тюмень</td>
+        <td>45 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>3000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2900 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(16)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#17</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 15)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>New Balance 204L</strong></td>
+        <td>📍 Тюмень</td>
+        <td>36 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>3000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2900 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(17)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#18</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 19)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike Air Jordan 1 x Travis Scott</strong></td>
+        <td>📍 Тюмень</td>
+        <td>38 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>2700 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2500 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(18)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#19</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 21)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike Air Jordan 1 Low</strong></td>
+        <td>📍 Тюмень</td>
+        <td>39 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>2500 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2300 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(19)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#20</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 22)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike Vomero 5</strong></td>
+        <td>📍 Тюмень</td>
+        <td>44 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>3000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2800 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(20)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#21</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 25)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Raf Simons Antei Runner</strong></td>
+        <td>📍 Тюмень</td>
+        <td>45 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>4000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 3800 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(21)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#22</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 28)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Tabi</strong></td>
+        <td>📍 Тюмень</td>
+        <td>45 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>3000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2800 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(22)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#23</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 2)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike Air Force 1 Low</strong></td>
+        <td>📍 Тюмень</td>
+        <td>43 (1 шт.), 44 (1 шт.)</td>
+        <td><span class="b-qty">2 шт.</span></td>
+        <td><strong>2400 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2000 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(23)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#24</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 4)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike Air Force 1 Low</strong></td>
+        <td>📍 Тюмень</td>
+        <td>43 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>2600 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2500 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(24)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#25</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 11)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike SB Dunk Low</strong></td>
+        <td>📍 Тюмень</td>
+        <td>44 (1 шт.), 45 (1 шт.)</td>
+        <td><span class="b-qty">2 шт.</span></td>
+        <td><strong>3000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2900 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(25)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#26</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 6)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike Air Jordan 1 Low</strong></td>
+        <td>📍 Тюмень</td>
+        <td>39 (1 шт.), 44 (1 шт.)</td>
+        <td><span class="b-qty">2 шт.</span></td>
+        <td><strong>2700 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2600 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(26)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#27</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 36)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Puma Speedcat OG</strong></td>
+        <td>📍 Тюмень</td>
+        <td>40 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>2900 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2700 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(27)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#28</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 37)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>New Balance 1000</strong></td>
+        <td>📍 Тюмень</td>
+        <td>43 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>2900 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2700 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(28)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#29</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 41)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Converse x Feng Chen Wang</strong></td>
+        <td>📍 Тюмень</td>
+        <td>44 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>3100 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2900 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(29)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#30</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 42)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Nike Air Force 1 High С Мехом</strong></td>
+        <td>📍 Тюмень</td>
+        <td>41 (1 шт.), 42 (1 шт.)</td>
+        <td><span class="b-qty">2 шт.</span></td>
+        <td><strong>2900 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2700 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(30)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#31</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 43)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>New Balance 1906R</strong></td>
+        <td>📍 Тюмень</td>
+        <td>45 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>3000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2800 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(31)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#32</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 44)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>New Balance 204L Type</strong></td>
+        <td>📍 Тюмень</td>
+        <td>37 (2 шт.), 38 (2 шт.), 39 (3 шт.), 40 (1 шт.), 41 (1 шт.)</td>
+        <td><span class="b-qty">9 шт.</span></td>
+        <td><strong>900 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 700 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(32)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#33</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 50)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Giuseppe Zanotti</strong></td>
+        <td>📍 Тюмень</td>
+        <td>38 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>6000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 5800 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(33)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#34</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 51)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Maison Margiela Future</strong></td>
+        <td>📍 Тюмень</td>
+        <td>43 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>3000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2800 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(34)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#35</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 53)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Demonia Type</strong></td>
+        <td>📍 Тюмень</td>
+        <td>39 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>2900 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2700 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(35)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#36</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 54)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Valentino</strong></td>
+        <td>📍 Тюмень</td>
+        <td>37 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>2900 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2700 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(36)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#37</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 47)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Обувь / Кроссовки</td>
+        <td><strong>Isabel Marant Белые</strong></td>
+        <td>📍 Тюмень</td>
+        <td>41 (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>4000 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 3800 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(37)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#38</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 46)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Куртки, бомберы</td>
+        <td><strong>Бомбер Vetements Pentagram Total Fck Darkness</strong></td>
+        <td>📍 Тюмень</td>
+        <td>S (1 шт.)</td>
+        <td><span class="b-qty">1 шт.</span></td>
+        <td><strong>5300 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 5100 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(38)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+
+      <tr>
+        <td><strong style="color:var(--accent);">#39</strong> <span style="color:var(--muted);font-size:11px;">(Арт. 8)</span></td>
+        <td style="color:var(--accent2);font-weight:700;">Худи</td>
+        <td><strong>Худи Saint Laurent</strong></td>
+        <td>📍 Тюмень</td>
+        <td>XL (1 шт.), 2XL (1 шт.)</td>
+        <td><span class="b-qty">2 шт.</span></td>
+        <td><strong>2900 ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт 2700 ₽)</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(39)">⬇️ Фото</button>
+            <a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a>
+          </div>
+        </td>
+      </tr>
+    
+          </tbody>
         </table>
       </div>
     </section>
@@ -463,12 +2566,13 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    var ITEMS = [{"id": 1, "art": "Арт. 48", "cat": "Обувь", "catKey": "shoes", "name": "Vans SK-8 Hi MTE-3 Gore-Tex", "sizesRaw": "45", "priceDrop": 3000, "priceOpt": 2800, "tg": "https://t.me/desired_drop/594", "brand": "VANS", "c1": "#27272a", "c2": "#ef4444"}, {"id": 2, "art": "Арт. 49", "cat": "Обувь", "catKey": "shoes", "name": "Balenciaga Arena High", "sizesRaw": "41, 42, 43, 44, 45", "priceDrop": 3400, "priceOpt": 3200, "tg": "https://t.me/desired_drop/613", "brand": "BALENCIAGA", "c1": "#18181b", "c2": "#a1a1aa"}, {"id": 3, "art": "Арт. 20", "cat": "Обувь", "catKey": "shoes", "name": "Puma Speedcat OG", "sizesRaw": "37,37.5,38,38,38,39,40,40.5,41,42,45", "priceDrop": 2900, "priceOpt": 2700, "tg": "https://t.me/desired_drop/499", "brand": "PUMA", "c1": "#dc2626", "c2": "#f8fafc"}, {"id": 4, "art": "Арт. 38", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Force 1 Low", "sizesRaw": "41, 41, 43, 44, 44", "priceDrop": 1490, "priceOpt": 1290, "tg": "https://t.me/desired_drop/490", "brand": "NIKE", "c1": "#e2e8f0", "c2": "#38bdf8"}, {"id": 5, "art": "Арт. 37", "cat": "Обувь", "catKey": "shoes", "name": "Dr Martens 2976 Chelsea", "sizesRaw": "36,37,37,38,38,39,39,41", "priceDrop": 1900, "priceOpt": 1700, "tg": "https://t.me/desired_drop/518", "brand": "DR. MARTENS", "c1": "#18181b", "c2": "#facc15"}, {"id": 6, "art": "Арт. 33", "cat": "Обувь", "catKey": "shoes", "name": "Timberland Premium 6 Inch", "sizesRaw": "42, 43, 44, 44, 45", "priceDrop": 4000, "priceOpt": 3800, "tg": "https://t.me/desired_drop/376", "brand": "TIMBERLAND", "c1": "#d97706", "c2": "#fbbf24"}, {"id": 7, "art": "Арт. 32", "cat": "Обувь", "catKey": "shoes", "name": "Nike SB Dunk Low", "sizesRaw": "41, 42, 43, 44", "priceDrop": 2900, "priceOpt": 2700, "tg": "https://t.me/desired_drop/349", "brand": "NIKE SB", "c1": "#3b82f6", "c2": "#f8fafc"}, {"id": 8, "art": "Арт. 31", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Jordan 1 Low", "sizesRaw": "37, 38.5, 39, 40, 40.5", "priceDrop": 2700, "priceOpt": 2500, "tg": "https://t.me/desired_
-drop/340", "brand": "JORDAN", "c1": "#ef4444", "c2": "#f8fafc"}, {"id": 9, "art": "Арт. 30", "cat": "Обувь", "catKey": "shoes", "name": "Numeris", "sizesRaw": "45", "priceDrop": 3500, "priceOpt": 3300, "tg": "https://t.me/desired_drop/331", "brand": "NUMERIS", "c1": "#27272a", "c2": "#b8ff2c"}, {"id": 10, "art": "Арт. 5", "cat": "Обувь", "catKey": "shoes", "name": "Nike SB Dunk Low White Gum", "sizesRaw": "44, 44, 45, 45", "priceDrop": 2800, "priceOpt": 2700, "tg": "https://t.me/desired_drop/440", "brand": "NIKE SB", "c1": "#f8fafc", "c2": "#d97706"}, {"id": 11, "art": "Арт. 3", "cat": "Обувь", "catKey": "shoes", "name": "New Balance 530", "sizesRaw": "41, 42", "priceDrop": 2400, "priceOpt": 2300, "tg": "https://t.me/desired_drop/457", "brand": "NEW BALANCE", "c1": "#cbd5e1", "c2": "#38bdf8"}, {"id": 12, "art": "Арт. 18", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Jordan 1 x Travis Scott", "sizesRaw": "44", "priceDrop": 2700, "priceOpt": 2500, "tg": "https://t.me/desired_drop/448", "brand": "TRAVIS x AJ1", "c1": "#92400e", "c2": "#f5f5f4"}, {"id": 13, "art": "Арт. 27", "cat": "Обувь", "catKey": "shoes", "name": "Adidas Samba OG", "sizesRaw": "41, 43, 44", "priceDrop": 2600, "priceOpt": 2400, "tg": "https://t.me/desired_drop/430", "brand": "ADIDAS", "c1": "#f8fafc", "c2": "#27272a"}, {"id": 14, "art": "Арт. 24", "cat": "Обувь", "catKey": "shoes", "name": "Numeris", "sizesRaw": "41", "priceDrop": 2700, "priceOpt": 2500, "tg": "https://t.me/desired_drop/421", "brand": "NUMERIS", "c1": "#3f3f46", "c2": "#38bdf8"}, {"id": 15, "art": "Арт. 13", "cat": "Обувь", "catKey": "shoes", "name": "Golden Goose", "sizesRaw": "40", "priceDrop": 3000, "priceOpt": 2900, "tg": "", "brand": "GOLDEN GOOSE", "c1": "#e4e4e7", "c2": "#eab308"}, {"id": 16, "art": "Арт. 14", "cat": "Обувь", "catKey": "shoes", "name": "Asics Gel-NYC", "sizesRaw": "45", "priceDrop": 3000, "priceOpt": 2900, "tg": "", "brand": "ASICS", "c1": "#94a3b8", "c2": "#b8ff2c"}, {"id": 17, "art": "Арт. 15", "cat": "Обувь", "catKey": "shoes", "name": "New Balan
-ce 204L", "sizesRaw": "36", "priceDrop": 3000, "priceOpt": 2900, "tg": "", "brand": "NEW BALANCE", "c1": "#cbd5e1", "c2": "#64748b"}, {"id": 18, "art": "Арт. 19", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Jordan 1 x Travis Scott", "sizesRaw": "38", "priceDrop": 2700, "priceOpt": 2500, "tg": "https://t.me/desired_drop/134", "brand": "TRAVIS x AJ1", "c1": "#57534e", "c2": "#fef3c7"}, {"id": 19, "art": "Арт. 21", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Jordan 1 Low", "sizesRaw": "39", "priceDrop": 2500, "priceOpt": 2300, "tg": "", "brand": "JORDAN", "c1": "#27272a", "c2": "#38bdf8"}, {"id": 20, "art": "Арт. 22", "cat": "Обувь", "catKey": "shoes", "name": "Nike Vomero 5", "sizesRaw": "44", "priceDrop": 3000, "priceOpt": 2800, "tg": "", "brand": "NIKE", "c1": "#d4d4d8", "c2": "#22c55e"}, {"id": 21, "art": "Арт. 25", "cat": "Обувь", "catKey": "shoes", "name": "Raf Simons Antei Runner", "sizesRaw": "45", "priceDrop": 4000, "priceOpt": 3800, "tg": "", "brand": "RAF SIMONS", "c1": "#27272a", "c2": "#f43f5e"}, {"id": 22, "art": "Арт. 28", "cat": "Обувь", "catKey": "shoes", "name": "Tabi", "sizesRaw": "45", "priceDrop": 3000, "priceOpt": 2800, "tg": "", "brand": "MAISON TABI", "c1": "#18181b", "c2": "#e4e4e7"}, {"id": 23, "art": "Арт. 2", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Force 1 Low", "sizesRaw": "43, 44", "priceDrop": 2400, "priceOpt": 2000, "tg": "https://t.me/desired_drop/59", "brand": "NIKE", "c1": "#f8fafc", "c2": "#a1a1aa"}, {"id": 24, "art": "Арт. 4", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Force 1 Low", "sizesRaw": "43", "priceDrop": 2600, "priceOpt": 2500, "tg": "", "brand": "NIKE", "c1": "#27272a", "c2": "#f8fafc"}, {"id": 25, "art": "Арт. 11", "cat": "Обувь", "catKey": "shoes", "name": "Nike SB Dunk Low", "sizesRaw": "44, 45", "priceDrop": 3000, "priceOpt": 2900, "tg": "", "brand": "NIKE SB", "c1": "#22c55e", "c2": "#f8fafc"}, {"id": 26, "art": "Арт. 6", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Jordan 1 Low", "sizesRaw": "39, 44", "priceDrop": 2
-700, "priceOpt": 2600, "tg": "https://t.me/desired_drop/105", "brand": "JORDAN", "c1": "#2563eb", "c2": "#f8fafc"}, {"id": 27, "art": "Арт. 36", "cat": "Обувь", "catKey": "shoes", "name": "Puma Speedcat OG", "sizesRaw": "40", "priceDrop": 2900, "priceOpt": 2700, "tg": "", "brand": "PUMA", "c1": "#27272a", "c2": "#f8fafc"}, {"id": 28, "art": "Арт. 37", "cat": "Обувь", "catKey": "shoes", "name": "New Balance 1000", "sizesRaw": "43", "priceDrop": 2900, "priceOpt": 2700, "tg": "", "brand": "NEW BALANCE", "c1": "#a1a1aa", "c2": "#38bdf8"}, {"id": 29, "art": "Арт. 41", "cat": "Обувь", "catKey": "shoes", "name": "Converse x Feng Chen Wang", "sizesRaw": "44", "priceDrop": 3100, "priceOpt": 2900, "tg": "", "brand": "CONVERSE", "c1": "#f4f4f5", "c2": "#27272a"}, {"id": 30, "art": "Арт. 42", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Force 1 High С Мехом", "sizesRaw": "41, 42", "priceDrop": 2900, "priceOpt": 2700, "tg": "https://t.me/desired_drop/603", "brand": "NIKE WINTER", "c1": "#f5f5f4", "c2": "#d6d3d1"}, {"id": 31, "art": "Арт. 43", "cat": "Обувь", "catKey": "shoes", "name": "New Balance 1906R", "sizesRaw": "45", "priceDrop": 3000, "priceOpt": 2800, "tg": "", "brand": "NEW BALANCE", "c1": "#e4e4e7", "c2": "#b8ff2c"}, {"id": 32, "art": "Арт. 44", "cat": "Обувь", "catKey": "shoes", "name": "New Balance 204L Type", "sizesRaw": "37,37,38,38,39,39,39,40,41", "priceDrop": 900, "priceOpt": 700, "tg": "", "brand": "NEW BALANCE", "c1": "#94a3b8", "c2": "#f8fafc"}, {"id": 33, "art": "Арт. 50", "cat": "Обувь", "catKey": "shoes", "name": "Giuseppe Zanotti", "sizesRaw": "38", "priceDrop": 6000, "priceOpt": 5800, "tg": "", "brand": "ZANOTTI", "c1": "#18181b", "c2": "#eab308"}, {"id": 34, "art": "Арт. 51", "cat": "Обувь", "catKey": "shoes", "name": "Maison Margiela Future", "sizesRaw": "43", "priceDrop": 3000, "priceOpt": 2800, "tg": "", "brand": "MARGIELA", "c1": "#27272a", "c2": "#ef4444"}, {"id": 35, "art": "Арт. 53", "cat": "Обувь", "catKey": "shoes", "name": "Demonia Type", "sizesRaw": "39", "priceDrop": 2900, "priceO
-pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id": 36, "art": "Арт. 54", "cat": "Обувь", "catKey": "shoes", "name": "Valentino", "sizesRaw": "37", "priceDrop": 2900, "priceOpt": 2700, "tg": "", "brand": "VALENTINO", "c1": "#f8fafc", "c2": "#ef4444"}, {"id": 37, "art": "Арт. 47", "cat": "Обувь", "catKey": "shoes", "name": "Isabel Marant Белые", "sizesRaw": "41", "priceDrop": 4000, "priceOpt": 3800, "tg": "https://t.me/desired_drop/583", "brand": "ISABEL MARANT", "c1": "#ffffff", "c2": "#e2e8f0"}, {"id": 38, "art": "Арт. 46", "cat": "Куртки, бомберы", "catKey": "outerwear", "name": "Бомбер Vetements Pentagram Total Fck Darkness", "sizesRaw": "S", "priceDrop": 5300, "priceOpt": 5100, "tg": "https://t.me/desired_drop/578", "brand": "VETEMENTS", "c1": "#18181b", "c2": "#ef4444"}, {"id": 39, "art": "Арт. 8", "cat": "Худи", "catKey": "hoodies", "name": "Худи Saint Laurent", "sizesRaw": "XL, 2XL", "priceDrop": 2900, "priceOpt": 2700, "tg": "https://t.me/desired_drop/391", "brand": "SAINT LAURENT", "c1": "#18181b", "c2": "#e4e4e7"}];
-    var STORE_KEY = 'st_shop_photos_v3';
+    var ITEMS = [{"num": 1, "art": "Арт. 48", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Vans SK-8 Hi MTE-3 Gore-Tex", "sizesRaw": "45", "priceDrop": 3000, "priceOpt": 2800, "tg": "https://t.me/desired_drop/594", "brand": "VANS", "c1": "#27272a", "c2": "#ef4444"}, {"num": 2, "art": "Арт. 49", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Balenciaga Arena High", "sizesRaw": "41, 42, 43, 44, 45", "priceDrop": 3400, "priceOpt": 3200, "tg": "https://t.me/desired_drop/613", "brand": "BALENCIAGA", "c1": "#18181b", "c2": "#a1a1aa"}, {"num": 3, "art": "Арт. 20", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Puma Speedcat OG", "sizesRaw": "37,37.5,38,38,38,39,40,40.5,41,42,45", "priceDrop": 2900, "priceOpt": 2700, "tg": "https://t.me/desired_drop/499", "brand": "PUMA", "c1": "#dc2626", "c2": "#f8fafc"}, {"num": 4, "art": "Арт. 38", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike Air Force 1 Low", "sizesRaw": "41, 41, 43, 44, 44", "priceDrop": 1490, "priceOpt": 1290, "tg": "https://t.me/desired_drop/490", "brand": "NIKE", "c1": "#e2e8f0", "c2": "#38bdf8"}, {"num": 5, "art": "Арт. 37", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Dr Martens 2976 Chelsea", "sizesRaw": "36,37,37,38,38,39,39,41", "priceDrop": 1900, "priceOpt": 1700, "tg": "https://t.me/desired_drop/518", "brand": "DR. MARTENS", "c1": "#18181b", "c2": "#facc15"}, {"num": 6, "art": "Арт. 33", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Timberland Premium 6 Inch", "sizesRaw": "42, 43, 44, 44, 45", "priceDrop": 4000, "priceOpt": 3800, "tg": "https://t.me/desired_drop/376", "brand": "TIMBERLAND", "c1": "#d97706", "c2": "#fbbf24"}, {"num": 7, "art": "Арт. 32", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike SB Dunk Low", "sizesRaw": "41, 42, 43, 44", "priceDrop": 2900, "priceOpt": 2700, "tg": "https://t.me/desired_drop/349", "brand": "NIKE SB", "c1": "#3b82f6", 
+"c2": "#f8fafc"}, {"num": 8, "art": "Арт. 31", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike Air Jordan 1 Low", "sizesRaw": "37, 38.5, 39, 40, 40.5", "priceDrop": 2700, "priceOpt": 2500, "tg": "https://t.me/desired_drop/340", "brand": "JORDAN", "c1": "#ef4444", "c2": "#f8fafc"}, {"num": 9, "art": "Арт. 30", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Numeris", "sizesRaw": "45", "priceDrop": 3500, "priceOpt": 3300, "tg": "https://t.me/desired_drop/331", "brand": "NUMERIS", "c1": "#27272a", "c2": "#b8ff2c"}, {"num": 10, "art": "Арт. 5", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike SB Dunk Low White Gum", "sizesRaw": "44, 44, 45, 45", "priceDrop": 2800, "priceOpt": 2700, "tg": "https://t.me/desired_drop/440", "brand": "NIKE SB", "c1": "#f8fafc", "c2": "#d97706"}, {"num": 11, "art": "Арт. 3", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "New Balance 530", "sizesRaw": "41, 42", "priceDrop": 2400, "priceOpt": 2300, "tg": "https://t.me/desired_drop/457", "brand": "NEW BALANCE", "c1": "#cbd5e1", "c2": "#38bdf8"}, {"num": 12, "art": "Арт. 18", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike Air Jordan 1 x Travis Scott", "sizesRaw": "44", "priceDrop": 2700, "priceOpt": 2500, "tg": "https://t.me/desired_drop/448", "brand": "TRAVIS x AJ1", "c1": "#92400e", "c2": "#f5f5f4"}, {"num": 13, "art": "Арт. 27", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Adidas Samba OG", "sizesRaw": "41, 43, 44", "priceDrop": 2600, "priceOpt": 2400, "tg": "https://t.me/desired_drop/430", "brand": "ADIDAS", "c1": "#f8fafc", "c2": "#27272a"}, {"num": 14, "art": "Арт. 24", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Numeris", "sizesRaw": "41", "priceDrop": 2700, "priceOpt": 2500, "tg": "https://t.me/desired_drop/421", "brand": "NUMERIS", "c1": "#3f3f46", "c2": "#38bdf8"}, {"num": 15, "art": "Арт. 13", "cat": "Обувь / Кроссовки", "catKey": 
+"shoes", "city": "Тюмень", "name": "Golden Goose", "sizesRaw": "40", "priceDrop": 3000, "priceOpt": 2900, "tg": "", "brand": "GOLDEN GOOSE", "c1": "#e4e4e7", "c2": "#eab308"}, {"num": 16, "art": "Арт. 14", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Asics Gel-NYC", "sizesRaw": "45", "priceDrop": 3000, "priceOpt": 2900, "tg": "", "brand": "ASICS", "c1": "#94a3b8", "c2": "#b8ff2c"}, {"num": 17, "art": "Арт. 15", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "New Balance 204L", "sizesRaw": "36", "priceDrop": 3000, "priceOpt": 2900, "tg": "", "brand": "NEW BALANCE", "c1": "#cbd5e1", "c2": "#64748b"}, {"num": 18, "art": "Арт. 19", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike Air Jordan 1 x Travis Scott", "sizesRaw": "38", "priceDrop": 2700, "priceOpt": 2500, "tg": "https://t.me/desired_drop/134", "brand": "TRAVIS x AJ1", "c1": "#57534e", "c2": "#fef3c7"}, {"num": 19, "art": "Арт. 21", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike Air Jordan 1 Low", "sizesRaw": "39", "priceDrop": 2500, "priceOpt": 2300, "tg": "", "brand": "JORDAN", "c1": "#27272a", "c2": "#38bdf8"}, {"num": 20, "art": "Арт. 22", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike Vomero 5", "sizesRaw": "44", "priceDrop": 3000, "priceOpt": 2800, "tg": "", "brand": "NIKE", "c1": "#d4d4d8", "c2": "#22c55e"}, {"num": 21, "art": "Арт. 25", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Raf Simons Antei Runner", "sizesRaw": "45", "priceDrop": 4000, "priceOpt": 3800, "tg": "", "brand": "RAF SIMONS", "c1": "#27272a", "c2": "#f43f5e"}, {"num": 22, "art": "Арт. 28", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Tabi", "sizesRaw": "45", "priceDrop": 3000, "priceOpt": 2800, "tg": "", "brand": "MAISON TABI", "c1": "#18181b", "c2": "#e4e4e7"}, {"num": 23, "art": "Арт. 2", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike Air Force 1 Lo
+w", "sizesRaw": "43, 44", "priceDrop": 2400, "priceOpt": 2000, "tg": "https://t.me/desired_drop/59", "brand": "NIKE", "c1": "#f8fafc", "c2": "#a1a1aa"}, {"num": 24, "art": "Арт. 4", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike Air Force 1 Low", "sizesRaw": "43", "priceDrop": 2600, "priceOpt": 2500, "tg": "", "brand": "NIKE", "c1": "#27272a", "c2": "#f8fafc"}, {"num": 25, "art": "Арт. 11", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike SB Dunk Low", "sizesRaw": "44, 45", "priceDrop": 3000, "priceOpt": 2900, "tg": "", "brand": "NIKE SB", "c1": "#22c55e", "c2": "#f8fafc"}, {"num": 26, "art": "Арт. 6", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike Air Jordan 1 Low", "sizesRaw": "39, 44", "priceDrop": 2700, "priceOpt": 2600, "tg": "https://t.me/desired_drop/105", "brand": "JORDAN", "c1": "#2563eb", "c2": "#f8fafc"}, {"num": 27, "art": "Арт. 36", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Puma Speedcat OG", "sizesRaw": "40", "priceDrop": 2900, "priceOpt": 2700, "tg": "", "brand": "PUMA", "c1": "#27272a", "c2": "#f8fafc"}, {"num": 28, "art": "Арт. 37", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "New Balance 1000", "sizesRaw": "43", "priceDrop": 2900, "priceOpt": 2700, "tg": "", "brand": "NEW BALANCE", "c1": "#a1a1aa", "c2": "#38bdf8"}, {"num": 29, "art": "Арт. 41", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Converse x Feng Chen Wang", "sizesRaw": "44", "priceDrop": 3100, "priceOpt": 2900, "tg": "", "brand": "CONVERSE", "c1": "#f4f4f5", "c2": "#27272a"}, {"num": 30, "art": "Арт. 42", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Nike Air Force 1 High С Мехом", "sizesRaw": "41, 42", "priceDrop": 2900, "priceOpt": 2700, "tg": "https://t.me/desired_drop/603", "brand": "NIKE WINTER", "c1": "#f5f5f4", "c2": "#d6d3d1"}, {"num": 31, "art": "Арт. 43", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень"
+, "name": "New Balance 1906R", "sizesRaw": "45", "priceDrop": 3000, "priceOpt": 2800, "tg": "", "brand": "NEW BALANCE", "c1": "#e4e4e7", "c2": "#b8ff2c"}, {"num": 32, "art": "Арт. 44", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "New Balance 204L Type", "sizesRaw": "37,37,38,38,39,39,39,40,41", "priceDrop": 900, "priceOpt": 700, "tg": "", "brand": "NEW BALANCE", "c1": "#94a3b8", "c2": "#f8fafc"}, {"num": 33, "art": "Арт. 50", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Giuseppe Zanotti", "sizesRaw": "38", "priceDrop": 6000, "priceOpt": 5800, "tg": "", "brand": "ZANOTTI", "c1": "#18181b", "c2": "#eab308"}, {"num": 34, "art": "Арт. 51", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Maison Margiela Future", "sizesRaw": "43", "priceDrop": 3000, "priceOpt": 2800, "tg": "", "brand": "MARGIELA", "c1": "#27272a", "c2": "#ef4444"}, {"num": 35, "art": "Арт. 53", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Demonia Type", "sizesRaw": "39", "priceDrop": 2900, "priceOpt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"num": 36, "art": "Арт. 54", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Valentino", "sizesRaw": "37", "priceDrop": 2900, "priceOpt": 2700, "tg": "", "brand": "VALENTINO", "c1": "#f8fafc", "c2": "#ef4444"}, {"num": 37, "art": "Арт. 47", "cat": "Обувь / Кроссовки", "catKey": "shoes", "city": "Тюмень", "name": "Isabel Marant Белые", "sizesRaw": "41", "priceDrop": 4000, "priceOpt": 3800, "tg": "https://t.me/desired_drop/583", "brand": "ISABEL MARANT", "c1": "#ffffff", "c2": "#e2e8f0"}, {"num": 38, "art": "Арт. 46", "cat": "Куртки, бомберы", "catKey": "outerwear", "city": "Тюмень", "name": "Бомбер Vetements Pentagram Total Fck Darkness", "sizesRaw": "S", "priceDrop": 5300, "priceOpt": 5100, "tg": "https://t.me/desired_drop/578", "brand": "VETEMENTS", "c1": "#18181b", "c2": "#ef4444"}, {"num": 39, "art": "Арт. 8", "cat": "Худи", "catKey": "hoodies",
+ "city": "Тюмень", "name": "Худи Saint Laurent", "sizesRaw": "XL, 2XL", "priceDrop": 2900, "priceOpt": 2700, "tg": "https://t.me/desired_drop/391", "brand": "SAINT LAURENT", "c1": "#18181b", "c2": "#e4e4e7"}];
+    var STORE_KEY = 'st_shop_photos_v4';
     var customPhotos = {};
     try { customPhotos = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
 
@@ -487,14 +2591,15 @@ pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id
     var PRODUCTS = ITEMS.map(function(it) {
       var sz = parseSizes(it.sizesRaw);
       var tot = sz.reduce(function(a, b) { return a + b.qty; }, 0);
-      return Object.assign({}, it, { sizes: sz, total: tot });
-    }).filter(function(it) { return it.sizes.length > 0; });
+      var numStr = '#' + (it.num < 10 ? '0' + it.num : it.num);
+      return Object.assign({}, it, { sizes: sz, total: tot, numStr: numStr });
+    });
 
-    var curCat = 'all', curQ = '', curSz = 'all', curSrt = 'def', upId = null;
+    var curCat = 'all', curCity = 'all', curQ = '', curSz = 'all', curSrt = 'def', upNum = null;
 
     function svgIcon(p) {
       if (p.catKey === 'shoes') {
-        return '<svg width="170" height="105" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="' + p.c1 + '" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="' + p.c2 + '"/></svg>';
+        return '<svg width="175" height="108" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="' + p.c1 + '" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="' + p.c2 + '"/></svg>';
       }
       if (p.catKey === 'outerwear') {
         return '<svg width="150" height="120" viewBox="0 0 180 140"><path d="M60 15 L120 15 L165 45 L152 112 L130 108 L130 128 L50 128 L50 108 L28 112 L15 45 Z" fill="' + p.c1 + '" stroke="' + p.c2 + '" stroke-width="3"/><line x1="90" y1="15" x2="90" y2="128" stroke="' + p.c2 + '" stroke-width="3"/></svg>';
@@ -505,8 +2610,12 @@ pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id
     function render() {
       var list = PRODUCTS.filter(function(p) {
         if (curCat !== 'all' && p.catKey !== curCat) return false;
+        if (curCity !== 'all' && p.city !== curCity) return false;
         if (curSz !== 'all' && !p.sizes.some(function(s) { return s.size === curSz; })) return false;
-        if (curQ && (p.name + ' ' + p.art + ' ' + p.cat + ' ' + p.sizesRaw).toLowerCase().indexOf(curQ) === -1) return false;
+        if (curQ) {
+          var hay = (p.numStr + ' ' + p.num + ' ' + p.name + ' ' + p.art + ' ' + p.cat + ' ' + p.city + ' ' + p.sizesRaw).toLowerCase();
+          if (hay.indexOf(curQ) === -1) return false;
+        }
         return true;
       });
       if (curSrt === 'asc') list.sort(function(a, b) { return a.priceDrop - b.priceDrop; });
@@ -517,34 +2626,35 @@ pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id
       var grid = document.getElementById('grid');
 
       if (!list.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;background:var(--card);border-radius:18px;border:1px solid var(--border);"><p style="margin-bottom:12px;">Ничего не найдено по выбранным фильтрам</p><button type="button" class="btn btn-accent" onclick="resetAll()">Показать всё</button></div>';
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;background:var(--card);border-radius:18px;border:1px solid var(--border);"><p style="margin-bottom:12px;">В этом разделе сейчас нет позиций по выбранным фильтрам</p><button type="button" class="btn btn-accent" onclick="resetAll()">Показать все товары</button></div>';
       } else {
         grid.innerHTML = list.map(function(p) {
-          var custom = customPhotos[p.id];
+          var custom = customPhotos[p.num];
           var mediaHtml = custom
             ? '<img class="custom-img" src="' + custom + '" alt="' + p.name + '" />'
             : '<div class="thumb-brand">' + p.brand + '</div>' + svgIcon(p);
           var chips = p.sizes.map(function(s) {
             return '<span class="chip">' + s.size + ' <b>' + s.qty + ' шт.</b></span>';
           }).join('');
-          var tgBtn = p.tg ? '<a href="' + p.tg + '" target="_blank" class="btn" style="padding:7px 10px;">Пост ТГ</a>' : '';
+          var tgBtn = p.tg ? '<a href="' + p.tg + '" target="_blank" rel="noopener" class="btn" style="padding:7px 10px;">Пост ТГ</a>' : '';
 
           return '<article class="card">' +
-            '<div class="thumb" style="--glow:' + p.c2 + '33" onclick="downloadPhoto(' + p.id + ')">' +
+            '<div class="thumb" style="--glow:' + p.c2 + '33" onclick="downloadPhoto(' + p.num + ')">' +
               mediaHtml +
-              '<div class="badges-top"><span class="b-art">' + p.art + '</span><span class="b-qty">В наличии: ' + p.total + ' шт.</span></div>' +
+              '<div class="badges-top"><span class="b-num">' + p.numStr + ' • ' + p.art + '</span><span class="b-qty">В наличии: ' + p.total + ' шт.</span></div>' +
               '<div class="photo-bar" onclick="event.stopPropagation()">' +
-                '<button type="button" class="p-btn" onclick="downloadPhoto(' + p.id + ')">⬇️ Скачать фото</button>' +
-                '<button type="button" class="p-btn" onclick="uploadPhoto(' + p.id + ')">📷 Своё фото</button>' +
+                '<button type="button" class="p-btn" onclick="downloadPhoto(' + p.num + ')">⬇️ Скачать фото</button>' +
+                '<button type="button" class="p-btn" onclick="uploadPhoto(' + p.num + ')">📷 Своё фото</button>' +
               '</div>' +
             '</div>' +
             '<div class="body">' +
-              '<div class="meta"><span class="cat">' + p.cat + '</span><span class="city">📍 Тюмень</span></div>' +
-              '<div class="title">' + p.name + '</div>' +
+              '<div class="meta"><span class="cat">' + p.cat + '</span><span class="city-pill">📍 Отправка: <strong>' + p.city + '</strong></span></div>' +
+              '<div class="title"><span class="num-inline">' + p.numStr + '</span> ' + p.name + '</div>' +
+              '<div class="store-line">Наличие <strong>STREET.SHOP</strong> • Номер для поиска в ТГ: <span class="code-copy" onclick="copyNum('' + p.numStr + '')">' + p.numStr + '</span></div>' +
               '<div class="sizes">' + chips + '</div>' +
               '<div class="foot">' +
-                '<div><div class="price">' + p.priceDrop + ' ₽</div><div class="opt">ОПТ: ' + p.priceOpt + ' ₽</div></div>' +
-                '<div style="display:flex;gap:6px;">' + tgBtn + '<a href="https://t.me/STREETshop35" target="_blank" class="btn btn-accent" style="padding:7px 11px;">Заказать</a></div>' +
+                '<div><div class="price">' + p.priceDrop + ' ₽</div><div class="opt">ОПТ: {p.priceOpt} ₽</div></div>'.replace('{p.priceOpt}', p.priceOpt) +
+                '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + tgBtn + '<a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:7px 11px;">Заказать</a></div>' +
               '</div>' +
             '</div>' +
           '</article>';
@@ -554,25 +2664,32 @@ pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id
       document.getElementById('tbody').innerHTML = list.map(function(p) {
         var szStr = p.sizes.map(function(s) { return s.size + ' (' + s.qty + ' шт.)'; }).join(', ');
         return '<tr>' +
-          '<td><strong>' + p.art + '</strong></td>' +
+          '<td><strong style="color:var(--accent);">' + p.numStr + '</strong> <span style="color:var(--muted);font-size:11px;">(' + p.art + ')</span></td>' +
           '<td style="color:var(--accent2);font-weight:700;">' + p.cat + '</td>' +
           '<td><strong>' + p.name + '</strong></td>' +
+          '<td>📍 ' + p.city + '</td>' +
           '<td>' + szStr + '</td>' +
           '<td><span class="b-qty">' + p.total + ' шт.</span></td>' +
           '<td><strong>' + p.priceDrop + ' ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт ' + p.priceOpt + ' ₽)</span></td>' +
-          '<td>📍 Тюмень</td>' +
-          '<td><div style="display:flex;gap:6px;"><button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(' + p.id + ')">⬇️ Фото</button><a href="https://t.me/STREETshop35" target="_blank" class="btn btn-accent" style="padding:6px 9px;">Заказать</a></div></td>' +
+          '<td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(' + p.num + ')">⬇️ Фото</button><a href="https://t.me/STREETshop35" target="_blank" rel="noopener" class="btn btn-accent" style="padding:6px 9px;">Заказать</a></div></td>' +
         '</tr>';
       }).join('');
     }
 
-    function downloadPhoto(id) {
-      var p = PRODUCTS.find(function(x) { return x.id === id; });
+    function copyNum(code) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code);
+      }
+      toast('📋 Номер ' + code + ' скопирован! Вставь его в поиск канала @STREETshop35');
+    }
+
+    function downloadPhoto(num) {
+      var p = PRODUCTS.find(function(x) { return x.num === num; });
       if (!p) return;
-      var fname = 'ST-SHOP_' + p.art.replace(/[^a-zA-Zа-яА-Я0-9]/g, '') + '_' + p.name.replace(/[^a-zA-Zа-яА-Я0-9]/g, '_') + '.png';
-      if (customPhotos[id]) {
-        saveDataUrl(customPhotos[id], fname);
-        toast('✅ Фото «' + p.name + '» скачано!');
+      var fname = 'STREET-SHOP_' + p.numStr.replace('#', 'N') + '_' + p.name.replace(/[^a-zA-Zа-яА-Я0-9]/g, '_') + '.png';
+      if (customPhotos[num]) {
+        saveDataUrl(customPhotos[num], fname);
+        toast('✅ Фото «' + p.numStr + ' ' + p.name + '» скачано!');
         return;
       }
       var c = document.createElement('canvas');
@@ -587,7 +2704,7 @@ pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id
       ctx.fillRect(0, 0, 800, 800);
 
       ctx.fillStyle = '#b8ff2c';
-      ctx.fillRect(45, 45, 210, 46);
+      ctx.fillRect(45, 45, 220, 46);
       ctx.fillStyle = '#09090b';
       ctx.font = 'bold 20px Arial';
       ctx.fillText('STREET.SHOP', 68, 75);
@@ -595,7 +2712,7 @@ pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 22px Arial';
       ctx.textAlign = 'right';
-      ctx.fillText(p.art + ' • В наличии: ' + p.total + ' шт.', 755, 75);
+      ctx.fillText(p.numStr + ' (' + p.art + ') • ' + p.total + ' шт.', 755, 75);
 
       ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(255,255,255,0.08)';
@@ -604,7 +2721,7 @@ pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id
 
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 34px Arial';
-      ctx.fillText(p.name.slice(0, 30), 400, 520);
+      ctx.fillText(p.numStr + ' ' + p.name.slice(0, 28), 400, 520);
 
       ctx.fillStyle = '#b8ff2c';
       ctx.font = 'bold 24px Arial';
@@ -613,11 +2730,11 @@ pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id
 
       ctx.fillStyle = '#cbd5e1';
       ctx.font = '20px Arial';
-      ctx.fillText('📍 Город отправки: Тюмень  |  Цена: ' + p.priceDrop + ' ₽  |  @STREETshop35', 400, 725);
+      ctx.fillText('📍 Город отправки: ' + p.city + '  |  Цена: ' + p.priceDrop + ' ₽  |  @STREETshop35', 400, 725);
 
       var url = c.toDataURL('image/png');
       saveDataUrl(url, fname);
-      toast('✅ Карточка фото «' + p.name + '» скачана!');
+      toast('✅ Карточка фото ' + p.numStr + ' скачана!');
     }
 
     function saveDataUrl(url, filename) {
@@ -629,52 +2746,51 @@ pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id
       document.body.removeChild(a);
     }
 
-    function uploadPhoto(id) {
-      upId = id;
+    function uploadPhoto(num) {
+      upNum = num;
       document.getElementById('up').click();
     }
 
     document.getElementById('up').addEventListener('change', function(e) {
       var f = e.target.files[0];
-      if (!f || upId === null) return;
+      if (!f || upNum === null) return;
       var r = new FileReader();
       r.onload = function(ev) {
-        customPhotos[upId] = ev.target.result;
+        customPhotos[upNum] = ev.target.result;
         try { localStorage.setItem(STORE_KEY, JSON.stringify(customPhotos)); } catch (err) {}
         render();
-        toast('📷 Фото заменено! Нажмите «💾 Сохранить HTML», чтобы закрепить в файле.');
+        toast('📷 Фото заменено! Нажмите «💾 Сохранить файл», чтобы закрепить в HTML.');
       };
       r.readAsDataURL(f);
       e.target.value = '';
     });
 
     function saveHtml() {
-      var html = '<!DOCTYPE html>
-' + document.documentElement.outerHTML;
+      var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       html = html.replace(/customPhotos = JSON\.parse\(localStorage\.getItem\(STORE_KEY\) \|\| '\{\}'\);/, 'customPhotos = ' + JSON.stringify(customPhotos) + ';');
       var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       var url = URL.createObjectURL(blob);
-      saveDataUrl(url, 'ST-SHOP-nalichie.html');
+      saveDataUrl(url, 'index.html');
       setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-      toast('💾 Файл ST-SHOP-nalichie.html сохранён!');
+      toast('💾 Файл index.html сохранён!');
     }
 
     function downloadCsv() {
-      var lines = ['Артикул;Подразделение;Название;Размеры;Всего шт;Цена;ОПТ;Город'];
+      var lines = ['Номер;Артикул;Категория;Название;Город отправки;Размеры;Всего шт;Цена;ОПТ'];
       PRODUCTS.forEach(function(p) {
         var sz = p.sizes.map(function(s) { return s.size + ' (' + s.qty + ' шт.)'; }).join(', ');
-        lines.push([p.art, p.cat, '"' + p.name + '"', '"' + sz + '"', p.total, p.priceDrop, p.priceOpt, 'Тюмень'].join(';'));
+        lines.push([p.numStr, p.art, p.cat, '"' + p.name + '"', p.city, '"' + sz + '"', p.total, p.priceDrop, p.priceOpt].join(';'));
       });
-      var blob = new Blob(['﻿' + lines.join('
-')], { type: 'text/csv;charset=utf-8;' });
+      var blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       var url = URL.createObjectURL(blob);
-      saveDataUrl(url, 'ST-SHOP-nalichie.csv');
+      saveDataUrl(url, 'STREET-SHOP-nalichie.csv');
       toast('📋 Таблица CSV скачана!');
     }
 
     function resetAll() {
-      curCat = 'all'; curQ = ''; curSz = 'all'; curSrt = 'def';
+      curCat = 'all'; curCity = 'all'; curQ = ''; curSz = 'all'; curSrt = 'def';
       document.getElementById('q').value = '';
+      document.getElementById('city-f').value = 'all';
       document.getElementById('sz').value = 'all';
       document.getElementById('srt').value = 'def';
       document.querySelectorAll('.tab').forEach(function(t) { t.classList.toggle('active', t.dataset.cat === 'all'); });
@@ -686,10 +2802,9 @@ pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id
       el.textContent = msg;
       el.style.display = 'block';
       clearTimeout(window._tt);
-      window._tt = setTimeout(function() { el.style.display = 'none'; }, 3000);
+      window._tt = setTimeout(function() { el.style.display = 'none'; }, 3200);
     }
 
-    // Init size dropdown & events
     (function init() {
       var set = {};
       PRODUCTS.forEach(function(p) { p.sizes.forEach(function(s) { set[s.size] = 1; }); });
@@ -711,9 +2826,12 @@ pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id
         });
       });
       document.getElementById('q').addEventListener('input', function(e) { curQ = e.target.value.toLowerCase().trim(); render(); });
+      document.getElementById('city-f').addEventListener('change', function(e) { curCity = e.target.value; render(); });
       document.getElementById('sz').addEventListener('change', function(e) { curSz = e.target.value; render(); });
       document.getElementById('srt').addEventListener('change', function(e) { curSrt = e.target.value; render(); });
-      render();
+      if (Object.keys(customPhotos).length > 0) {
+        render();
+      }
     })();
   </script>
 </body>
