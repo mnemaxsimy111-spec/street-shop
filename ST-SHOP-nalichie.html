@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STREET.SHOP (ST.SHOP) — Актуальное наличие | Отправка: Тюмень</title>
+  <style>
+    :root {
+      --bg: #09090d;
+      --panel: #121218;
+      --card: #16161f;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #b8ff2c;
+      --accent2: #38bdf8;
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    .marquee {
+      background: var(--accent);
+      color: #09090b;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 7px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 26px;
+      animation: slide 24s linear infinite;
+    }
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 9, 13, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #09090b;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+    .logo-name { font-weight: 900; font-size: 17px; }
+    .logo-tag {
+      font-size: 10px;
+      background: rgba(184, 255, 44, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(184, 255, 44, 0.35);
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin-left: 5px;
+    }
+    .city-badge {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
+    .btn-accent {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover { background: #cbff5e; }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 22px 16px 64px; }
+    .hero {
+      background: linear-gradient(145deg, #161620, #0e0e14);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 20px;
+      align-items: center;
+      animation: fadeUp 0.5s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero h1 { font-size: clamp(24px, 4vw, 38px); font-weight: 900; line-height: 1.15; margin: 10px 0; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .stat-v { font-size: 21px; font-weight: 900; color: var(--accent); }
+    .stat-l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .controls {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+    .tab {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #09090b; border-color: var(--accent); }
+    .filters { display: grid; grid-template-columns: 1.4fr 0.8fr 0.8fr auto; gap: 10px; }
+    .field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1a1a24;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .field:focus { border-color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: fadeUp 0.35s ease both;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(184, 255, 44, 0.45);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+    .thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: radial-gradient(circle at 50% 42%, var(--glow, rgba(184,255,44,0.2)), #0c0c11 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb img.custom-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb-brand {
+      position: absolute;
+      font-size: 38px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.05);
+      letter-spacing: 0.06em;
+      pointer-events: none;
+      text-align: center;
+    }
+    .badges-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      z-index: 2;
+    }
+    .b-art {
+      background: rgba(9, 9, 13, 0.85);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .b-qty {
+      background: var(--accent);
+      color: #09090b;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .photo-bar {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+    }
+    .p-btn {
+      flex: 1;
+      background: rgba(9, 9, 13, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 7px 8px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .p-btn:hover { background: var(--accent); color: #09090b; border-color: var(--accent); }
+    .body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
+    .meta { display: flex; justify-content: space-between; font-size: 11px; }
+    .cat { color: var(--accent2); font-weight: 800; text-transform: uppercase; }
+    .city { color: #cbd5e1; font-weight: 600; }
+    .title { font-size: 15px; font-weight: 800; line-height: 1.3; }
+    .sizes { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 7px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chip b { color: var(--accent); font-size: 10px; }
+    .foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price { font-size: 18px; font-weight: 900; }
+    .opt { font-size: 11px; color: var(--muted); }
+    .tbl-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th {
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    td { padding: 11px 14px; border-top: 1px solid rgba(255, 255, 255, 0.05); vertical-align: middle; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      max-width: 380px;
+      margin: 0 auto;
+      background: #1b1b24;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      z-index: 90;
+      display: none;
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 20px 16px; }
+      .filters { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>STREET.SHOP • ST.SHOP</span><span>•</span>
+      <span>ОТПРАВКА: Г. ТЮМЕНЬ</span><span>•</span>
+      <span>ТОЛЬКО АКТУАЛЬНОЕ НАЛИЧИЕ</span><span>•</span>
+      <span>ДРОПШИППИНГ / РОЗНИЦА / ОПТ</span><span>•</span>
+      <span>TELEGRAM: @STREETshop35</span><span>•</span>
+      <span>STREET.SHOP • ST.SHOP</span><span>•</span>
+      <span>ОТПРАВКА: Г. ТЮМЕНЬ</span><span>•</span>
+      <span>ТОЛЬКО АКТУАЛЬНОЕ НАЛИЧИЕ</span><span>•</span>
+      <span>ДРОПШИППИНГ / РОЗНИЦА / ОПТ</span><span>•</span>
+      <span>TELEGRAM: @STREETshop35</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="logo-wrap">
+        <div class="logo-box">ST</div>
+        <div>
+          <div class="logo-name">STREET.SHOP <span class="logo-tag">ST.SHOP</span></div>
+          <div style="font-size:11px; color:var(--muted);">Актуальный склад дропшиппинга</div>
+        </div>
+      </a>
+      <div class="city-badge">📍 Город отправки: <strong>Тюмень</strong></div>
+      <div class="nav-btns">
+        <a href="#catalog" class="btn">Каталог</a>
+        <a href="#table" class="btn">Таблица</a>
+        <button type="button" class="btn" onclick="saveHtml()">💾 Сохранить HTML</button>
+        <a href="https://t.me/STREETshop35" target="_blank" class="btn btn-accent">✈️ @STREETshop35</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="city-badge" style="background:rgba(184,255,44,0.12); border-color:rgba(184,255,44,0.35); color:var(--accent);">⚡ Склад в наличии • Тюмень</span>
+        <h1>Наличие склада <span>STREET.SHOP</span></h1>
+        <p>Показаны только товары, которые реально есть в наличии прямо сейчас. Фильтруйте по подразделениям и размерам, скачивайте карточки фото и оформляйте заказ.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="#catalog" class="btn btn-accent">🔥 Смотреть каталог</a>
+          <a href="#table" class="btn">📋 Таблица наличия</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-v" id="st-models">39</div><div class="stat-l">Моделей</div></div>
+        <div class="stat"><div class="stat-v" id="st-units">94</div><div class="stat-l">Штук на складе</div></div>
+        <div class="stat"><div class="stat-v" style="color:var(--accent2); font-size:18px;">Тюмень</div><div class="stat-l">Город отправки</div></div>
+      </div>
+    </section>
+
+    <section id="catalog" class="controls">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div class="tabs" id="tabs">
+          <button type="button" class="tab active" data-cat="all">Все (39)</button>
+          <button type="button" class="tab" data-cat="shoes">👟 Обувь (37)</button>
+          <button type="button" class="tab" data-cat="outerwear">🧥 Куртки, бомберы (1)</button>
+          <button type="button" class="tab" data-cat="hoodies">👕 Худи (1)</button>
+          <button type="button" class="tab" data-cat="tees">🩳 Футболки (0)</button>
+        </div>
+        <div style="font-size:12px; color:var(--muted);">Показано: <strong id="vis-cnt" style="color:var(--accent);">39</strong></div>
+      </div>
+      <div class="filters">
+        <input id="q" class="field" placeholder="🔍 Поиск по названию или артикулу..." />
+        <select id="sz" class="field"><option value="all">📏 Все размеры</option></select>
+        <select id="srt" class="field">
+          <option value="def">↕️ По умолчанию</option>
+          <option value="asc">💰 Дешевле</option>
+          <option value="desc">💎 Дороже</option>
+          <option value="qty">📦 Больше штук</option>
+        </select>
+        <button type="button" class="btn" onclick="resetAll()">Сбросить</button>
+      </div>
+    </section>
+
+    <section class="grid" id="grid"></section>
+
+    <section id="table">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:20px; font-weight:900;">📋 Таблица наличия (отправка: Тюмень)</h2>
+          <p style="font-size:12px; color:var(--muted);">Все доступные позиции с размерами и количеством</p>
+        </div>
+        <button type="button" class="btn btn-accent" onclick="downloadCsv()">⬇️ Скачать CSV</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Артикул</th>
+              <th>Подразделение</th>
+              <th>Название</th>
+              <th>Размеры (шт.)</th>
+              <th>Всего</th>
+              <th>Цена</th>
+              <th>Отправка</th>
+              <th>Фото / Заказ</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <input type="file" id="up" accept="image/*" style="display:none" />
+  <div class="toast" id="toast"></div>
+
+  <script>
+    var ITEMS = [{"id": 1, "art": "Арт. 48", "cat": "Обувь", "catKey": "shoes", "name": "Vans SK-8 Hi MTE-3 Gore-Tex", "sizesRaw": "45", "priceDrop": 3000, "priceOpt": 2800, "tg": "https://t.me/desired_drop/594", "brand": "VANS", "c1": "#27272a", "c2": "#ef4444"}, {"id": 2, "art": "Арт. 49", "cat": "Обувь", "catKey": "shoes", "name": "Balenciaga Arena High", "sizesRaw": "41, 42, 43, 44, 45", "priceDrop": 3400, "priceOpt": 3200, "tg": "https://t.me/desired_drop/613", "brand": "BALENCIAGA", "c1": "#18181b", "c2": "#a1a1aa"}, {"id": 3, "art": "Арт. 20", "cat": "Обувь", "catKey": "shoes", "name": "Puma Speedcat OG", "sizesRaw": "37,37.5,38,38,38,39,40,40.5,41,42,45", "priceDrop": 2900, "priceOpt": 2700, "tg": "https://t.me/desired_drop/499", "brand": "PUMA", "c1": "#dc2626", "c2": "#f8fafc"}, {"id": 4, "art": "Арт. 38", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Force 1 Low", "sizesRaw": "41, 41, 43, 44, 44", "priceDrop": 1490, "priceOpt": 1290, "tg": "https://t.me/desired_drop/490", "brand": "NIKE", "c1": "#e2e8f0", "c2": "#38bdf8"}, {"id": 5, "art": "Арт. 37", "cat": "Обувь", "catKey": "shoes", "name": "Dr Martens 2976 Chelsea", "sizesRaw": "36,37,37,38,38,39,39,41", "priceDrop": 1900, "priceOpt": 1700, "tg": "https://t.me/desired_drop/518", "brand": "DR. MARTENS", "c1": "#18181b", "c2": "#facc15"}, {"id": 6, "art": "Арт. 33", "cat": "Обувь", "catKey": "shoes", "name": "Timberland Premium 6 Inch", "sizesRaw": "42, 43, 44, 44, 45", "priceDrop": 4000, "priceOpt": 3800, "tg": "https://t.me/desired_drop/376", "brand": "TIMBERLAND", "c1": "#d97706", "c2": "#fbbf24"}, {"id": 7, "art": "Арт. 32", "cat": "Обувь", "catKey": "shoes", "name": "Nike SB Dunk Low", "sizesRaw": "41, 42, 43, 44", "priceDrop": 2900, "priceOpt": 2700, "tg": "https://t.me/desired_drop/349", "brand": "NIKE SB", "c1": "#3b82f6", "c2": "#f8fafc"}, {"id": 8, "art": "Арт. 31", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Jordan 1 Low", "sizesRaw": "37, 38.5, 39, 40, 40.5", "priceDrop": 2700, "priceOpt": 2500, "tg": "https://t.me/desired_
+drop/340", "brand": "JORDAN", "c1": "#ef4444", "c2": "#f8fafc"}, {"id": 9, "art": "Арт. 30", "cat": "Обувь", "catKey": "shoes", "name": "Numeris", "sizesRaw": "45", "priceDrop": 3500, "priceOpt": 3300, "tg": "https://t.me/desired_drop/331", "brand": "NUMERIS", "c1": "#27272a", "c2": "#b8ff2c"}, {"id": 10, "art": "Арт. 5", "cat": "Обувь", "catKey": "shoes", "name": "Nike SB Dunk Low White Gum", "sizesRaw": "44, 44, 45, 45", "priceDrop": 2800, "priceOpt": 2700, "tg": "https://t.me/desired_drop/440", "brand": "NIKE SB", "c1": "#f8fafc", "c2": "#d97706"}, {"id": 11, "art": "Арт. 3", "cat": "Обувь", "catKey": "shoes", "name": "New Balance 530", "sizesRaw": "41, 42", "priceDrop": 2400, "priceOpt": 2300, "tg": "https://t.me/desired_drop/457", "brand": "NEW BALANCE", "c1": "#cbd5e1", "c2": "#38bdf8"}, {"id": 12, "art": "Арт. 18", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Jordan 1 x Travis Scott", "sizesRaw": "44", "priceDrop": 2700, "priceOpt": 2500, "tg": "https://t.me/desired_drop/448", "brand": "TRAVIS x AJ1", "c1": "#92400e", "c2": "#f5f5f4"}, {"id": 13, "art": "Арт. 27", "cat": "Обувь", "catKey": "shoes", "name": "Adidas Samba OG", "sizesRaw": "41, 43, 44", "priceDrop": 2600, "priceOpt": 2400, "tg": "https://t.me/desired_drop/430", "brand": "ADIDAS", "c1": "#f8fafc", "c2": "#27272a"}, {"id": 14, "art": "Арт. 24", "cat": "Обувь", "catKey": "shoes", "name": "Numeris", "sizesRaw": "41", "priceDrop": 2700, "priceOpt": 2500, "tg": "https://t.me/desired_drop/421", "brand": "NUMERIS", "c1": "#3f3f46", "c2": "#38bdf8"}, {"id": 15, "art": "Арт. 13", "cat": "Обувь", "catKey": "shoes", "name": "Golden Goose", "sizesRaw": "40", "priceDrop": 3000, "priceOpt": 2900, "tg": "", "brand": "GOLDEN GOOSE", "c1": "#e4e4e7", "c2": "#eab308"}, {"id": 16, "art": "Арт. 14", "cat": "Обувь", "catKey": "shoes", "name": "Asics Gel-NYC", "sizesRaw": "45", "priceDrop": 3000, "priceOpt": 2900, "tg": "", "brand": "ASICS", "c1": "#94a3b8", "c2": "#b8ff2c"}, {"id": 17, "art": "Арт. 15", "cat": "Обувь", "catKey": "shoes", "name": "New Balan
+ce 204L", "sizesRaw": "36", "priceDrop": 3000, "priceOpt": 2900, "tg": "", "brand": "NEW BALANCE", "c1": "#cbd5e1", "c2": "#64748b"}, {"id": 18, "art": "Арт. 19", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Jordan 1 x Travis Scott", "sizesRaw": "38", "priceDrop": 2700, "priceOpt": 2500, "tg": "https://t.me/desired_drop/134", "brand": "TRAVIS x AJ1", "c1": "#57534e", "c2": "#fef3c7"}, {"id": 19, "art": "Арт. 21", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Jordan 1 Low", "sizesRaw": "39", "priceDrop": 2500, "priceOpt": 2300, "tg": "", "brand": "JORDAN", "c1": "#27272a", "c2": "#38bdf8"}, {"id": 20, "art": "Арт. 22", "cat": "Обувь", "catKey": "shoes", "name": "Nike Vomero 5", "sizesRaw": "44", "priceDrop": 3000, "priceOpt": 2800, "tg": "", "brand": "NIKE", "c1": "#d4d4d8", "c2": "#22c55e"}, {"id": 21, "art": "Арт. 25", "cat": "Обувь", "catKey": "shoes", "name": "Raf Simons Antei Runner", "sizesRaw": "45", "priceDrop": 4000, "priceOpt": 3800, "tg": "", "brand": "RAF SIMONS", "c1": "#27272a", "c2": "#f43f5e"}, {"id": 22, "art": "Арт. 28", "cat": "Обувь", "catKey": "shoes", "name": "Tabi", "sizesRaw": "45", "priceDrop": 3000, "priceOpt": 2800, "tg": "", "brand": "MAISON TABI", "c1": "#18181b", "c2": "#e4e4e7"}, {"id": 23, "art": "Арт. 2", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Force 1 Low", "sizesRaw": "43, 44", "priceDrop": 2400, "priceOpt": 2000, "tg": "https://t.me/desired_drop/59", "brand": "NIKE", "c1": "#f8fafc", "c2": "#a1a1aa"}, {"id": 24, "art": "Арт. 4", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Force 1 Low", "sizesRaw": "43", "priceDrop": 2600, "priceOpt": 2500, "tg": "", "brand": "NIKE", "c1": "#27272a", "c2": "#f8fafc"}, {"id": 25, "art": "Арт. 11", "cat": "Обувь", "catKey": "shoes", "name": "Nike SB Dunk Low", "sizesRaw": "44, 45", "priceDrop": 3000, "priceOpt": 2900, "tg": "", "brand": "NIKE SB", "c1": "#22c55e", "c2": "#f8fafc"}, {"id": 26, "art": "Арт. 6", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Jordan 1 Low", "sizesRaw": "39, 44", "priceDrop": 2
+700, "priceOpt": 2600, "tg": "https://t.me/desired_drop/105", "brand": "JORDAN", "c1": "#2563eb", "c2": "#f8fafc"}, {"id": 27, "art": "Арт. 36", "cat": "Обувь", "catKey": "shoes", "name": "Puma Speedcat OG", "sizesRaw": "40", "priceDrop": 2900, "priceOpt": 2700, "tg": "", "brand": "PUMA", "c1": "#27272a", "c2": "#f8fafc"}, {"id": 28, "art": "Арт. 37", "cat": "Обувь", "catKey": "shoes", "name": "New Balance 1000", "sizesRaw": "43", "priceDrop": 2900, "priceOpt": 2700, "tg": "", "brand": "NEW BALANCE", "c1": "#a1a1aa", "c2": "#38bdf8"}, {"id": 29, "art": "Арт. 41", "cat": "Обувь", "catKey": "shoes", "name": "Converse x Feng Chen Wang", "sizesRaw": "44", "priceDrop": 3100, "priceOpt": 2900, "tg": "", "brand": "CONVERSE", "c1": "#f4f4f5", "c2": "#27272a"}, {"id": 30, "art": "Арт. 42", "cat": "Обувь", "catKey": "shoes", "name": "Nike Air Force 1 High С Мехом", "sizesRaw": "41, 42", "priceDrop": 2900, "priceOpt": 2700, "tg": "https://t.me/desired_drop/603", "brand": "NIKE WINTER", "c1": "#f5f5f4", "c2": "#d6d3d1"}, {"id": 31, "art": "Арт. 43", "cat": "Обувь", "catKey": "shoes", "name": "New Balance 1906R", "sizesRaw": "45", "priceDrop": 3000, "priceOpt": 2800, "tg": "", "brand": "NEW BALANCE", "c1": "#e4e4e7", "c2": "#b8ff2c"}, {"id": 32, "art": "Арт. 44", "cat": "Обувь", "catKey": "shoes", "name": "New Balance 204L Type", "sizesRaw": "37,37,38,38,39,39,39,40,41", "priceDrop": 900, "priceOpt": 700, "tg": "", "brand": "NEW BALANCE", "c1": "#94a3b8", "c2": "#f8fafc"}, {"id": 33, "art": "Арт. 50", "cat": "Обувь", "catKey": "shoes", "name": "Giuseppe Zanotti", "sizesRaw": "38", "priceDrop": 6000, "priceOpt": 5800, "tg": "", "brand": "ZANOTTI", "c1": "#18181b", "c2": "#eab308"}, {"id": 34, "art": "Арт. 51", "cat": "Обувь", "catKey": "shoes", "name": "Maison Margiela Future", "sizesRaw": "43", "priceDrop": 3000, "priceOpt": 2800, "tg": "", "brand": "MARGIELA", "c1": "#27272a", "c2": "#ef4444"}, {"id": 35, "art": "Арт. 53", "cat": "Обувь", "catKey": "shoes", "name": "Demonia Type", "sizesRaw": "39", "priceDrop": 2900, "priceO
+pt": 2700, "tg": "", "brand": "DEMONIA", "c1": "#18181b", "c2": "#a855f7"}, {"id": 36, "art": "Арт. 54", "cat": "Обувь", "catKey": "shoes", "name": "Valentino", "sizesRaw": "37", "priceDrop": 2900, "priceOpt": 2700, "tg": "", "brand": "VALENTINO", "c1": "#f8fafc", "c2": "#ef4444"}, {"id": 37, "art": "Арт. 47", "cat": "Обувь", "catKey": "shoes", "name": "Isabel Marant Белые", "sizesRaw": "41", "priceDrop": 4000, "priceOpt": 3800, "tg": "https://t.me/desired_drop/583", "brand": "ISABEL MARANT", "c1": "#ffffff", "c2": "#e2e8f0"}, {"id": 38, "art": "Арт. 46", "cat": "Куртки, бомберы", "catKey": "outerwear", "name": "Бомбер Vetements Pentagram Total Fck Darkness", "sizesRaw": "S", "priceDrop": 5300, "priceOpt": 5100, "tg": "https://t.me/desired_drop/578", "brand": "VETEMENTS", "c1": "#18181b", "c2": "#ef4444"}, {"id": 39, "art": "Арт. 8", "cat": "Худи", "catKey": "hoodies", "name": "Худи Saint Laurent", "sizesRaw": "XL, 2XL", "priceDrop": 2900, "priceOpt": 2700, "tg": "https://t.me/desired_drop/391", "brand": "SAINT LAURENT", "c1": "#18181b", "c2": "#e4e4e7"}];
+    var STORE_KEY = 'st_shop_photos_v3';
+    var customPhotos = {};
+    try { customPhotos = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
+
+    function parseSizes(raw) {
+      var arr = String(raw || '').split(',');
+      var map = {}, order = [];
+      for (var i = 0; i < arr.length; i++) {
+        var s = arr[i].trim();
+        if (!s) continue;
+        if (!map[s]) { map[s] = 0; order.push(s); }
+        map[s]++;
+      }
+      return order.map(function(k) { return { size: k, qty: map[k] }; });
+    }
+
+    var PRODUCTS = ITEMS.map(function(it) {
+      var sz = parseSizes(it.sizesRaw);
+      var tot = sz.reduce(function(a, b) { return a + b.qty; }, 0);
+      return Object.assign({}, it, { sizes: sz, total: tot });
+    }).filter(function(it) { return it.sizes.length > 0; });
+
+    var curCat = 'all', curQ = '', curSz = 'all', curSrt = 'def', upId = null;
+
+    function svgIcon(p) {
+      if (p.catKey === 'shoes') {
+        return '<svg width="170" height="105" viewBox="0 0 220 130"><ellipse cx="110" cy="112" rx="88" ry="10" fill="rgba(0,0,0,0.45)"/><rect x="22" y="84" width="176" height="18" rx="8" fill="#f8fafc"/><path d="M28 85 L34 45 Q60 40 78 20 L108 16 Q134 48 188 60 Q202 68 198 85 Z" fill="' + p.c1 + '" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><path d="M66 68 Q115 76 172 55 Q122 84 66 75 Z" fill="' + p.c2 + '"/></svg>';
+      }
+      if (p.catKey === 'outerwear') {
+        return '<svg width="150" height="120" viewBox="0 0 180 140"><path d="M60 15 L120 15 L165 45 L152 112 L130 108 L130 128 L50 128 L50 108 L28 112 L15 45 Z" fill="' + p.c1 + '" stroke="' + p.c2 + '" stroke-width="3"/><line x1="90" y1="15" x2="90" y2="128" stroke="' + p.c2 + '" stroke-width="3"/></svg>';
+      }
+      return '<svg width="150" height="120" viewBox="0 0 180 140"><path d="M62 18 Q90 2 118 18 L162 48 L150 114 L128 110 L128 128 L52 128 L52 110 L30 114 L18 48 Z" fill="' + p.c1 + '" stroke="' + p.c2 + '" stroke-width="3"/><rect x="66" y="76" width="48" height="26" rx="5" fill="none" stroke="#b8ff2c" stroke-width="2.5"/></svg>';
+    }
+
+    function render() {
+      var list = PRODUCTS.filter(function(p) {
+        if (curCat !== 'all' && p.catKey !== curCat) return false;
+        if (curSz !== 'all' && !p.sizes.some(function(s) { return s.size === curSz; })) return false;
+        if (curQ && (p.name + ' ' + p.art + ' ' + p.cat + ' ' + p.sizesRaw).toLowerCase().indexOf(curQ) === -1) return false;
+        return true;
+      });
+      if (curSrt === 'asc') list.sort(function(a, b) { return a.priceDrop - b.priceDrop; });
+      if (curSrt === 'desc') list.sort(function(a, b) { return b.priceDrop - a.priceDrop; });
+      if (curSrt === 'qty') list.sort(function(a, b) { return b.total - a.total; });
+
+      document.getElementById('vis-cnt').textContent = list.length;
+      var grid = document.getElementById('grid');
+
+      if (!list.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;background:var(--card);border-radius:18px;border:1px solid var(--border);"><p style="margin-bottom:12px;">Ничего не найдено по выбранным фильтрам</p><button type="button" class="btn btn-accent" onclick="resetAll()">Показать всё</button></div>';
+      } else {
+        grid.innerHTML = list.map(function(p) {
+          var custom = customPhotos[p.id];
+          var mediaHtml = custom
+            ? '<img class="custom-img" src="' + custom + '" alt="' + p.name + '" />'
+            : '<div class="thumb-brand">' + p.brand + '</div>' + svgIcon(p);
+          var chips = p.sizes.map(function(s) {
+            return '<span class="chip">' + s.size + ' <b>' + s.qty + ' шт.</b></span>';
+          }).join('');
+          var tgBtn = p.tg ? '<a href="' + p.tg + '" target="_blank" class="btn" style="padding:7px 10px;">Пост ТГ</a>' : '';
+
+          return '<article class="card">' +
+            '<div class="thumb" style="--glow:' + p.c2 + '33" onclick="downloadPhoto(' + p.id + ')">' +
+              mediaHtml +
+              '<div class="badges-top"><span class="b-art">' + p.art + '</span><span class="b-qty">В наличии: ' + p.total + ' шт.</span></div>' +
+              '<div class="photo-bar" onclick="event.stopPropagation()">' +
+                '<button type="button" class="p-btn" onclick="downloadPhoto(' + p.id + ')">⬇️ Скачать фото</button>' +
+                '<button type="button" class="p-btn" onclick="uploadPhoto(' + p.id + ')">📷 Своё фото</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="body">' +
+              '<div class="meta"><span class="cat">' + p.cat + '</span><span class="city">📍 Тюмень</span></div>' +
+              '<div class="title">' + p.name + '</div>' +
+              '<div class="sizes">' + chips + '</div>' +
+              '<div class="foot">' +
+                '<div><div class="price">' + p.priceDrop + ' ₽</div><div class="opt">ОПТ: ' + p.priceOpt + ' ₽</div></div>' +
+                '<div style="display:flex;gap:6px;">' + tgBtn + '<a href="https://t.me/STREETshop35" target="_blank" class="btn btn-accent" style="padding:7px 11px;">Заказать</a></div>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      document.getElementById('tbody').innerHTML = list.map(function(p) {
+        var szStr = p.sizes.map(function(s) { return s.size + ' (' + s.qty + ' шт.)'; }).join(', ');
+        return '<tr>' +
+          '<td><strong>' + p.art + '</strong></td>' +
+          '<td style="color:var(--accent2);font-weight:700;">' + p.cat + '</td>' +
+          '<td><strong>' + p.name + '</strong></td>' +
+          '<td>' + szStr + '</td>' +
+          '<td><span class="b-qty">' + p.total + ' шт.</span></td>' +
+          '<td><strong>' + p.priceDrop + ' ₽</strong> <span style="color:var(--muted);font-size:11px;">(опт ' + p.priceOpt + ' ₽)</span></td>' +
+          '<td>📍 Тюмень</td>' +
+          '<td><div style="display:flex;gap:6px;"><button type="button" class="btn" style="padding:6px 9px;" onclick="downloadPhoto(' + p.id + ')">⬇️ Фото</button><a href="https://t.me/STREETshop35" target="_blank" class="btn btn-accent" style="padding:6px 9px;">Заказать</a></div></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function downloadPhoto(id) {
+      var p = PRODUCTS.find(function(x) { return x.id === id; });
+      if (!p) return;
+      var fname = 'ST-SHOP_' + p.art.replace(/[^a-zA-Zа-яА-Я0-9]/g, '') + '_' + p.name.replace(/[^a-zA-Zа-яА-Я0-9]/g, '_') + '.png';
+      if (customPhotos[id]) {
+        saveDataUrl(customPhotos[id], fname);
+        toast('✅ Фото «' + p.name + '» скачано!');
+        return;
+      }
+      var c = document.createElement('canvas');
+      c.width = 800; c.height = 800;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#0d0d13';
+      ctx.fillRect(0, 0, 800, 800);
+      var g = ctx.createRadialGradient(400, 360, 20, 400, 360, 320);
+      g.addColorStop(0, p.c2 + '55');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 800, 800);
+
+      ctx.fillStyle = '#b8ff2c';
+      ctx.fillRect(45, 45, 210, 46);
+      ctx.fillStyle = '#09090b';
+      ctx.font = 'bold 20px Arial';
+      ctx.fillText('STREET.SHOP', 68, 75);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 22px Arial';
+      ctx.textAlign = 'right';
+      ctx.fillText(p.art + ' • В наличии: ' + p.total + ' шт.', 755, 75);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.font = '900 72px Arial';
+      ctx.fillText(p.brand, 400, 380);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px Arial';
+      ctx.fillText(p.name.slice(0, 30), 400, 520);
+
+      ctx.fillStyle = '#b8ff2c';
+      ctx.font = 'bold 24px Arial';
+      var szLine = 'Размеры: ' + p.sizes.map(function(s) { return s.size + ' (' + s.qty + 'шт)'; }).join(', ');
+      ctx.fillText(szLine.slice(0, 44), 400, 575);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '20px Arial';
+      ctx.fillText('📍 Город отправки: Тюмень  |  Цена: ' + p.priceDrop + ' ₽  |  @STREETshop35', 400, 725);
+
+      var url = c.toDataURL('image/png');
+      saveDataUrl(url, fname);
+      toast('✅ Карточка фото «' + p.name + '» скачана!');
+    }
+
+    function saveDataUrl(url, filename) {
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function uploadPhoto(id) {
+      upId = id;
+      document.getElementById('up').click();
+    }
+
+    document.getElementById('up').addEventListener('change', function(e) {
+      var f = e.target.files[0];
+      if (!f || upId === null) return;
+      var r = new FileReader();
+      r.onload = function(ev) {
+        customPhotos[upId] = ev.target.result;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(customPhotos)); } catch (err) {}
+        render();
+        toast('📷 Фото заменено! Нажмите «💾 Сохранить HTML», чтобы закрепить в файле.');
+      };
+      r.readAsDataURL(f);
+      e.target.value = '';
+    });
+
+    function saveHtml() {
+      var html = '<!DOCTYPE html>
+' + document.documentElement.outerHTML;
+      html = html.replace(/customPhotos = JSON\.parse\(localStorage\.getItem\(STORE_KEY\) \|\| '\{\}'\);/, 'customPhotos = ' + JSON.stringify(customPhotos) + ';');
+      var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      saveDataUrl(url, 'ST-SHOP-nalichie.html');
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      toast('💾 Файл ST-SHOP-nalichie.html сохранён!');
+    }
+
+    function downloadCsv() {
+      var lines = ['Артикул;Подразделение;Название;Размеры;Всего шт;Цена;ОПТ;Город'];
+      PRODUCTS.forEach(function(p) {
+        var sz = p.sizes.map(function(s) { return s.size + ' (' + s.qty + ' шт.)'; }).join(', ');
+        lines.push([p.art, p.cat, '"' + p.name + '"', '"' + sz + '"', p.total, p.priceDrop, p.priceOpt, 'Тюмень'].join(';'));
+      });
+      var blob = new Blob(['﻿' + lines.join('
+')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      saveDataUrl(url, 'ST-SHOP-nalichie.csv');
+      toast('📋 Таблица CSV скачана!');
+    }
+
+    function resetAll() {
+      curCat = 'all'; curQ = ''; curSz = 'all'; curSrt = 'def';
+      document.getElementById('q').value = '';
+      document.getElementById('sz').value = 'all';
+      document.getElementById('srt').value = 'def';
+      document.querySelectorAll('.tab').forEach(function(t) { t.classList.toggle('active', t.dataset.cat === 'all'); });
+      render();
+    }
+
+    function toast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._tt);
+      window._tt = setTimeout(function() { el.style.display = 'none'; }, 3000);
+    }
+
+    // Init size dropdown & events
+    (function init() {
+      var set = {};
+      PRODUCTS.forEach(function(p) { p.sizes.forEach(function(s) { set[s.size] = 1; }); });
+      Object.keys(set).sort(function(a, b) {
+        var na = parseFloat(a), nb = parseFloat(b);
+        return (!isNaN(na) && !isNaN(nb)) ? na - nb : a.localeCompare(b);
+      }).forEach(function(s) {
+        var o = document.createElement('option');
+        o.value = s; o.textContent = 'Размер: ' + s;
+        document.getElementById('sz').appendChild(o);
+      });
+
+      document.querySelectorAll('.tab').forEach(function(t) {
+        t.addEventListener('click', function() {
+          document.querySelectorAll('.tab').forEach(function(x) { x.classList.remove('active'); });
+          t.classList.add('active');
+          curCat = t.dataset.cat;
+          render();
+        });
+      });
+      document.getElementById('q').addEventListener('input', function(e) { curQ = e.target.value.toLowerCase().trim(); render(); });
+      document.getElementById('sz').addEventListener('change', function(e) { curSz = e.target.value; render(); });
+      document.getElementById('srt').addEventListener('change', function(e) { curSrt = e.target.value; render(); });
+      render();
+    })();
+  </script>
+</body>
+</html>
