@@ -150,7 +150,6 @@
     closeTimer: null,
     toastTimer: null,
     copyTimer: null,
-    cardObserver: null,
     galleryPointer: null,
     pills: []
   };
@@ -312,7 +311,7 @@
     const favOn = isFav(p.id);
     const favBtn = '<button class="card__fav' + (favOn ? ' is-fav' : '') + '" type="button" data-fav="' + p.id + '" aria-pressed="' + (favOn ? 'true' : 'false') + '" aria-label="' + (favOn ? 'Убрать из избранного: ' : 'Добавить в избранное: ') + esc(p.name) + '"><svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg></button>';
 
-    return '<article class="card' + (p.stock ? '' : ' card--out') + (reduceMotion ? '' : ' card--enter') + '" data-id="' + p.id + '" data-cat="' + p.cat + '">'
+    return '<article class="card' + (p.stock ? '' : ' card--out') + '" data-id="' + p.id + '" data-cat="' + p.cat + '">'
       + '<div class="card__media">'
       + '<button class="card__open" type="button" data-open="' + p.id + '" aria-label="' + openLabel + '">'
       + mediaInner + '<span class="card__badges">' + catBadge + outBadge + '</span>' + photosBadge
@@ -519,64 +518,14 @@
     resultCount.innerHTML = html;
   }
 
-  function observeCardEntrances() {
-    if (ui.cardObserver) {
-      ui.cardObserver.disconnect();
-      ui.cardObserver = null;
-    }
-    const cards = $$('.card.card--enter', grid);
-    if (!cards.length) return;
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      cards.forEach((c) => c.classList.add('is-entered', 'is-settled'));
-      return;
-    }
-    const markEntered = (card, staggerIndex) => {
-      if (card.classList.contains('is-entered')) return;
-      const delay = Math.min(staggerIndex, 8) * 45;
-      card.style.setProperty('--enter-delay', delay + 'ms');
-      card.classList.add('is-entered');
-      window.setTimeout(() => card.classList.add('is-settled'), delay + 580);
-    };
-    const vh = window.innerHeight || document.documentElement.clientHeight || 900;
-    const immediate = [];
-    const deferred = [];
-    cards.forEach((c) => {
-      const rect = c.getBoundingClientRect();
-      if (rect.top < vh + 120 && rect.bottom > -120) immediate.push(c);
-      else deferred.push(c);
-    });
-    if (immediate.length) {
-      window.requestAnimationFrame(() => {
-        immediate.forEach((c, idx) => markEntered(c, idx));
-      });
-    }
-    if (!deferred.length) return;
-    let batchIdx = 0;
-    let resetScheduled = false;
-    ui.cardObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        obs.unobserve(entry.target);
-        markEntered(entry.target, batchIdx++);
-      });
-      if (!resetScheduled) {
-        resetScheduled = true;
-        window.requestAnimationFrame(() => { batchIdx = 0; resetScheduled = false; });
-      }
-    }, { threshold: 0.04, rootMargin: '80px 0px 80px 0px' });
-    deferred.forEach((c) => ui.cardObserver.observe(c));
-  }
-
   function renderCards(list) {
     if (!list.length) {
-      if (ui.cardObserver) { ui.cardObserver.disconnect(); ui.cardObserver = null; }
       grid.innerHTML = '';
       grid.hidden = true;
       return;
     }
     grid.hidden = false;
     grid.innerHTML = list.map(cardHTML).join('');
-    observeCardEntrances();
   }
 
   function renderCatalog() {
@@ -968,53 +917,6 @@
         if (prod) openModal(prod.id, openBtn);
       }
     });
-
-    // Эпичный 3D-наклон и динамический световой блик на карточках (desktop)
-    const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (canHover && !reduceMotion) {
-      let activeCard = null;
-      let rafId = 0;
-      let lastX = 0;
-      let lastY = 0;
-      const resetCard = (card) => {
-        if (!card) return;
-        card.classList.remove('is-tilting');
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-      };
-      const applyTilt = () => {
-        rafId = 0;
-        if (!activeCard) return;
-        const rect = activeCard.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const px = clamp((lastX - rect.left) / rect.width, 0, 1);
-        const py = clamp((lastY - rect.top) / rect.height, 0, 1);
-        activeCard.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-        activeCard.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-        const ry = (px - 0.5) * 9;
-        const rx = (0.5 - py) * 7.5;
-        activeCard.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-        activeCard.style.setProperty('--ry', ry.toFixed(2) + 'deg');
-      };
-      grid.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const card = e.target.closest('.card');
-        if (card !== activeCard) {
-          resetCard(activeCard);
-          activeCard = card;
-          if (activeCard) activeCard.classList.add('is-tilting');
-        }
-        if (!activeCard) return;
-        lastX = e.clientX;
-        lastY = e.clientY;
-        if (!rafId) rafId = window.requestAnimationFrame(applyTilt);
-      });
-      grid.addEventListener('pointerleave', () => {
-        if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
-        resetCard(activeCard);
-        activeCard = null;
-      });
-    }
 
     const openFavoritesView = () => {
       setMenu(false);

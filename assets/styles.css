@@ -1443,37 +1443,21 @@ button { cursor: pointer; }
 }
 .chip--reset:hover { color: var(--text); }
 
-/* ---------- Каталог: сетка и карточки (эпичные анимации) ---------- */
-@keyframes cardSheen {
-  0% { transform: translate3d(-135%, 0, 0) skewX(-22deg); opacity: 0; }
-  18% { opacity: 0.72; }
-  100% { transform: translate3d(185%, 0, 0) skewX(-22deg); opacity: 0; }
-}
+/* ---------- Каталог: сетка и карточки ---------- */
 @keyframes heartPop {
   0% { transform: scale(1); }
-  30% { transform: scale(1.36) rotate(-8deg); }
-  60% { transform: scale(0.92) rotate(5deg); }
-  100% { transform: scale(1) rotate(0deg); }
-}
-@keyframes heartRing {
-  0% { transform: scale(0.5); opacity: 0.9; }
-  100% { transform: scale(1.95); opacity: 0; }
+  30% { transform: scale(1.28); }
+  65% { transform: scale(0.94); }
+  100% { transform: scale(1); }
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 1.8vw, 24px);
-  perspective: 1400px;
 }
 
 .card {
-  --mx: 50%;
-  --my: 35%;
-  --rx: 0deg;
-  --ry: 0deg;
-  --ty: 0px;
-  --sc: 1;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1482,77 +1466,15 @@ button { cursor: pointer; }
   border: 1px solid var(--line);
   background: linear-gradient(180deg, #15181c 0%, #111316 100%);
   overflow: hidden;
-  will-change: transform, opacity;
-  transition: transform 0.42s var(--ease-out), border-color 0.32s ease, box-shadow 0.38s ease, opacity 0.5s ease;
-}
-.js .card.card--enter {
-  opacity: 0;
-  transform: translate3d(0, 34px, 0) scale(0.955) rotateX(6deg);
-}
-.js .card.card--enter.is-entered {
-  opacity: 1;
-  transform: translate3d(0, var(--ty), 0) scale(var(--sc)) rotateX(var(--rx)) rotateY(var(--ry));
-  transition-delay: var(--enter-delay, 0ms), 0s, 0s, var(--enter-delay, 0ms);
-}
-.js .card.card--enter.is-settled {
-  transition-delay: 0s;
-}
-.card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  border-radius: inherit;
-  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(204, 255, 0, 0.14), rgba(204, 255, 0, 0.03) 34%, transparent 66%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.32s ease;
-}
-.card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(280px circle at var(--mx) var(--my), rgba(204, 255, 0, 0.72), transparent 62%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.32s ease;
+  transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.35s ease;
 }
 .card:hover {
-  --ty: -7px;
-  --sc: 1.012;
-  border-color: rgba(204, 255, 0, 0.38);
-  box-shadow: 0 32px 62px -26px rgba(0, 0, 0, 0.92), 0 0 32px -14px rgba(204, 255, 0, 0.32);
+  transform: translateY(-4px);
+  border-color: rgba(204, 255, 0, 0.32);
+  box-shadow: 0 28px 50px -28px rgba(0, 0, 0, 0.85);
 }
-.card.is-tilting {
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-.card:hover::before,
-.card:hover::after { opacity: 1; }
 
 .card__media { position: relative; aspect-ratio: 4 / 5; background: #0e1013; overflow: hidden; }
-.card__media::after {
-  content: '';
-  position: absolute;
-  top: -15%;
-  bottom: -15%;
-  left: 0;
-  width: 52%;
-  z-index: 3;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.06) 35%, rgba(204, 255, 0, 0.22) 50%, rgba(255, 255, 255, 0.08) 65%, transparent 100%);
-  transform: translate3d(-135%, 0, 0) skewX(-22deg);
-  opacity: 0;
-  pointer-events: none;
-}
-.card:hover .card__media::after {
-  animation: cardSheen 0.85s var(--ease-out) forwards;
-}
 .card__open {
   position: absolute;
   inset: 0;
@@ -1579,10 +1501,9 @@ button { cursor: pointer; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.75s var(--ease-out), filter 0.4s ease;
-  will-change: transform;
+  transition: transform 0.8s var(--ease-out), filter 0.4s ease;
 }
-.card:hover .card__img { transform: scale(1.075); }
+.card:hover .card__img { transform: scale(1.05); }
 
 .card__fav {
   position: absolute;
@@ -1600,20 +1521,10 @@ button { cursor: pointer; }
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: var(--text);
-  transition: transform 0.25s var(--ease-out), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.25s ease;
-}
-.card__fav::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 2px solid var(--lime);
-  opacity: 0;
-  pointer-events: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .card__fav .ico { width: 17px; height: 17px; transition: fill 0.2s ease, stroke 0.2s ease; }
 .card__fav:hover {
-  transform: scale(1.1);
   border-color: rgba(255, 79, 109, 0.55);
   background: rgba(17, 19, 23, 0.9);
   color: #ff6b86;
@@ -1622,11 +1533,9 @@ button { cursor: pointer; }
   border-color: rgba(255, 79, 109, 0.65);
   background: rgba(255, 79, 109, 0.2);
   color: #ff4f6d;
-  box-shadow: 0 8px 20px -8px rgba(255, 79, 109, 0.55);
 }
 .card__fav.is-fav .ico { fill: #ff4f6d; stroke: #ff4f6d; }
-.card__fav.is-pop .ico { animation: heartPop 0.45s var(--ease-out); }
-.card__fav.is-pop::after { animation: heartRing 0.52s var(--ease-out); }
+.card__fav.is-pop .ico { animation: heartPop 0.3s var(--ease-out); }
 
 .card__badges {
   position: absolute;
@@ -3067,10 +2976,7 @@ body::after {
 }
 
 @media (hover: none) {
-  .card:hover { --ty: 0px; --sc: 1; --rx: 0deg; --ry: 0deg; box-shadow: none; border-color: var(--line); }
-  .card:hover::before,
-  .card:hover::after,
-  .card:hover .card__media::after { opacity: 0; animation: none; }
+  .card:hover { transform: none; box-shadow: none; border-color: var(--line); }
   .card:hover .card__img { transform: none; }
   .step:hover { transform: none; }
   .btn--lime:hover,
@@ -3089,7 +2995,5 @@ body::after {
   }
   .ticker__track { animation: none; }
   .js .reveal { opacity: 1; transform: none; }
-  .js .card.card--enter { opacity: 1; transform: none; }
-  .card::before, .card::after, .card__media::after { display: none; }
   .hero-card { animation: none !important; }
 }
