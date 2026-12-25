@@ -1,0 +1,11 @@
+# Secrets and local environment files — NEVER commit to GitHub
+*.secret.*
+.dev.vars
+.env
+.env.*
+.wrangler/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

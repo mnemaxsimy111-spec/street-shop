@@ -1,0 +1,20 @@
+name = "stshop-live-sync"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://mnemaxsimy111-spec.github.io"
+PRICE_MARKUP = "400"
+CACHE_TTL_SECONDS = "45"
+STRICT_ORIGIN = "false"
+
+# Опционально: для постоянного хранения последнего снимка и большой карты создай KV:
+#   wrangler kv namespace create SYNC_KV
+# [[kv_namespaces]]
+# binding = "SYNC_KV"
+# id = "YOUR_KV_NAMESPACE_ID"
+
+# Секреты добавляются НЕ сюда, а через панель Cloudflare или CLI:
+#   wrangler secret put SUPPLIER_API_URL
+#   wrangler secret put ITEM_MAP_PART_1
+#   wrangler secret put ITEM_MAP_PART_2

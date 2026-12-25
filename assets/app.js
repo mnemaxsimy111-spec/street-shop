@@ -31,6 +31,7 @@
   const $$ = (sel, root = document) => Array.prototype.slice.call(root.querySelectorAll(sel));
 
   const byId = new Map(PRODUCTS.map((p) => [p.id, p]));
+  const byArt = new Map(PRODUCTS.map((p) => [p.art, p]));
   const CAT_LABEL = {};
   CATS.forEach((c) => { CAT_LABEL[c.id] = c.label; });
   const catLabel = (id) => CAT_LABEL[id] || id;
@@ -1612,6 +1613,230 @@
     });
   }
 
+  /* ---------- Live-обновление наличия, размеров и цен ---------- */
+  const LIVE_SAFE_SIZE_RE = /^[A-Za-z0-9А-Яа-яЁё().\s/-]+$/;
+  const liveState = {
+    lastFetchAt: 0,
+    inFlight: false,
+    timer: null,
+    endpoint: '',
+    pollMs: 60000
+  };
+
+  function isSafeLiveEndpoint(raw) {
+    if (typeof raw !== 'string') return false;
+    const s = raw.trim();
+    if (!s) return false;
+    try {
+      const u = new URL(s, window.location.href);
+      if (u.protocol === 'https:') return true;
+      if (u.protocol === 'http:' && (u.hostname === '127.0.0.1' || u.hostname === 'localhost')) return true;
+      return false;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function calcProductFit(p) {
+    if (p.cat === 'shoes') return undefined;
+    if (!p.stock || !Array.isArray(p.sizes) || !p.sizes.length) return 0;
+    let mask = 0;
+    for (let i = 0; i < p.sizes.length; i++) {
+      const bit = SIZE_BITS[sizeToken(p.sizes[i])];
+      if (bit != null) mask |= (1 << bit);
+    }
+    return mask;
+  }
+
+  function rebuildAdDescForLive(p) {
+    if (!p.adDesc) return;
+    const priceStr = fmtPriceText(p.price);
+    const lines = String(p.adDesc).split('\n');
+    const updated = lines.map((line, idx) => {
+      if (idx === 0 && line.indexOf(' — ') !== -1) {
+        return p.name + ' — ' + priceStr;
+      }
+      if (/^Цена:\s*/.test(line)) {
+        return 'Цена: ' + priceStr;
+      }
+      if (/^Размеры(\s+в\s+наличии(\s*\(EU\))?)?:\s*/.test(line)) {
+        if (p.stock && Array.isArray(p.sizes) && p.sizes.length) {
+          return (p.cat === 'shoes' ? 'Размеры в наличии (EU): ' : 'Размеры в наличии: ') + p.sizes.join(', ');
+        }
+        return 'Размеры: уточняйте в сообщениях';
+      }
+      return line;
+    });
+    p.adDesc = updated.join('\n');
+  }
+
+  function rebuildSizeOptionsKeepSelection() {
+    if (!sizeSelect) return;
+    const prev = ui.size;
+    Array.prototype.slice.call(sizeSelect.querySelectorAll('optgroup')).forEach((g) => g.remove());
+    while (sizeSelect.options.length > 1) sizeSelect.remove(1);
+    buildSizeOptions();
+    const exists = prev === 'all' || Array.prototype.slice.call(sizeSelect.options).some((o) => o.value === prev);
+    ui.size = exists ? prev : 'all';
+    sizeSelect.value = ui.size;
+  }
+
+  function updateInStockIndicators() {
+    const inStock = PRODUCTS.filter((p) => p.stock).length;
+    const total = PRODUCTS.length;
+    const miniVal = document.querySelector('.hero__mini > div:nth-child(3) dt');
+    if (miniVal) miniVal.textContent = String(inStock);
+    const statsVal = document.querySelector('.stats__grid .stat:nth-child(2) .stat__num');
+    if (statsVal) {
+      statsVal.dataset.count = String(inStock);
+      statsVal.textContent = String(inStock);
+    }
+    const lead = document.querySelector('#catalog .section-lead');
+    if (lead) {
+      lead.textContent = total + ' ' + plural(total, ['модель', 'модели', 'моделей']) + ', ' + inStock + ' в наличии. Реальные размеры в наличии у каждой модели, а все фотографии сняты на складе: открывайте карточку, листайте галерею и копируйте готовое описание.';
+    }
+  }
+
+  function setLivePill(updatedAtIso, stale) {
+    const pill = $('#liveStatus');
+    const txt = $('#liveStatusText');
+    if (!pill || !txt) return;
+    let timeStr = '';
+    try {
+      const dt = new Date(updatedAtIso);
+      if (!Number.isNaN(dt.getTime())) {
+        timeStr = pad2(dt.getHours()) + ':' + pad2(dt.getMinutes());
+      }
+    } catch (err) {}
+    pill.hidden = false;
+    pill.classList.toggle('is-stale', !!stale);
+    if (stale) txt.textContent = timeStr ? 'Кэш · ' + timeStr : 'Кэш наличия';
+    else txt.textContent = timeStr ? 'Live · ' + timeStr : 'Live наличие';
+  }
+
+  function sameArray(a, b) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+  }
+
+  function applyLiveSnapshot(payload) {
+    if (!payload || typeof payload !== 'object' || !payload.items || typeof payload.items !== 'object' || Array.isArray(payload.items)) {
+      return false;
+    }
+    const staged = [];
+    let validInStock = 0;
+    const keys = Object.keys(payload.items);
+    for (let i = 0; i < keys.length; i++) {
+      const art = keys[i];
+      const p = byArt.get(art);
+      if (!p) continue;
+      const raw = payload.items[art];
+      if (!raw || typeof raw !== 'object') continue;
+      if (typeof raw.stock !== 'boolean') continue;
+      if (!Number.isInteger(raw.price) || raw.price < 500 || raw.price > 150000) continue;
+      if (!Array.isArray(raw.sizes)) continue;
+      const cleanSizes = [];
+      const seen = new Set();
+      let badSize = false;
+      for (let j = 0; j < raw.sizes.length; j++) {
+        const s = typeof raw.sizes[j] === 'string' ? raw.sizes[j].trim() : '';
+        if (!s || s.length > 20 || !LIVE_SAFE_SIZE_RE.test(s)) { badSize = true; break; }
+        if (!seen.has(s)) { seen.add(s); cleanSizes.push(s); }
+      }
+      if (badSize || cleanSizes.length > 24) continue;
+      const finalSizes = raw.stock ? cleanSizes : [];
+      if (raw.stock) validInStock++;
+      staged.push({ p, stock: raw.stock, sizes: finalSizes, price: raw.price });
+    }
+
+    // Клиентский circuit breaker: игнорируем неполный или аномальный ответ
+    const minValid = Math.max(10, Math.floor(PRODUCTS.length * 0.5));
+    if (staged.length < minValid || validInStock === 0) return false;
+
+    let changedCount = 0;
+    let currentModalChanged = false;
+    let droppedSelectedSize = false;
+    for (let i = 0; i < staged.length; i++) {
+      const u = staged[i];
+      const p = u.p;
+      if (p.stock !== u.stock || p.price !== u.price || !sameArray(p.sizes, u.sizes)) {
+        p.stock = u.stock;
+        p.sizes = u.sizes;
+        p.price = u.price;
+        if (p.cat !== 'shoes') p.fit = calcProductFit(p);
+        rebuildAdDescForLive(p);
+        if (state.sizes[p.id] && u.sizes.indexOf(state.sizes[p.id]) === -1) {
+          delete state.sizes[p.id];
+          droppedSelectedSize = true;
+        }
+        changedCount++;
+        if (ui.currentId === p.id) currentModalChanged = true;
+      }
+    }
+
+    if (droppedSelectedSize) saveState();
+    setLivePill(payload.updatedAt, payload.stale === true);
+
+    if (changedCount > 0) {
+      rebuildSizeOptionsKeepSelection();
+      updateInStockIndicators();
+      updateFitUI();
+      renderCatalog();
+      if (currentModalChanged && modal && !modal.hidden) {
+        const cur = currentProduct();
+        if (cur) {
+          fillModalInfo(cur);
+          buildModalParams(cur);
+          updateModalOrder(cur);
+        }
+      }
+      if (droppedSelectedSize) toast('Некоторые размеры закончились — проверьте выбор');
+    }
+    return true;
+  }
+
+  function fetchLiveUpdate() {
+    if (!liveState.endpoint || liveState.inFlight) return;
+    liveState.inFlight = true;
+    liveState.lastFetchAt = Date.now();
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeoutId = ctrl ? window.setTimeout(() => ctrl.abort(), 8000) : null;
+    const opts = {
+      method: 'GET',
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      headers: { Accept: 'application/json' }
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    window.fetch(liveState.endpoint, opts)
+      .then((res) => (res && res.ok ? res.json() : null))
+      .then((data) => { if (data) applyLiveSnapshot(data); })
+      .catch(() => { /* Тихий откат на встроенный каталог data.js */ })
+      .finally(() => {
+        if (timeoutId) window.clearTimeout(timeoutId);
+        liveState.inFlight = false;
+      });
+  }
+
+  function initLiveSync() {
+    const cfg = window.ST_SHOP_LIVE_CONFIG;
+    if (!cfg || !isSafeLiveEndpoint(cfg.endpoint)) return;
+    liveState.endpoint = cfg.endpoint.trim();
+    const rawPoll = Number.parseInt(String(cfg.pollMs || 60000), 10);
+    liveState.pollMs = Number.isFinite(rawPoll) ? clamp(rawPoll, 30000, 600000) : 60000;
+    fetchLiveUpdate();
+    liveState.timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') fetchLiveUpdate();
+    }, liveState.pollMs);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - liveState.lastFetchAt >= liveState.pollMs) {
+        fetchLiveUpdate();
+      }
+    });
+  }
+
   /* ---------- Запуск ---------- */
   function init() {
     buildBrands();
@@ -1627,6 +1852,7 @@
     initReveal();
     initCounters();
     renderCatalog();
+    initLiveSync();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
