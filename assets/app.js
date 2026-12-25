@@ -86,7 +86,7 @@
 
   /* ---------- Состояние и localStorage ---------- */
   function defaultState() {
-    return { fit: { height: DEFAULT_FIT.height, weight: DEFAULT_FIT.weight }, fitTouched: false, fitActive: false, sizes: {}, sort: 'default' };
+    return { fit: { height: DEFAULT_FIT.height, weight: DEFAULT_FIT.weight }, fitTouched: false, fitActive: false, sizes: {}, favs: [], sort: 'default' };
   }
 
   function isValidHeight(h) { return Number.isInteger(h) && h >= FIT_RANGE.height.min && h <= FIT_RANGE.height.max; }
@@ -114,6 +114,16 @@
           if (val && p.sizes.indexOf(val) !== -1) base.sizes[p.id] = val;
         });
       }
+      if (Array.isArray(saved.favs)) {
+        const seen = new Set();
+        saved.favs.forEach((id) => {
+          const num = +id;
+          if (byId.has(num) && !seen.has(num)) {
+            seen.add(num);
+            base.favs.push(num);
+          }
+        });
+      }
       if (typeof saved.sort === 'string' && SORTS.indexOf(saved.sort) !== -1) base.sort = saved.sort;
     } catch (err) { /* localStorage недоступен — работаем без сохранения */ }
     return base;
@@ -124,6 +134,7 @@
   }
 
   const state = loadState();
+  const isFav = (id) => state.favs.indexOf(id) !== -1;
 
   // UI-состояние, которое не сохраняется между визитами.
   const ui = {
@@ -138,6 +149,8 @@
     openTimer: null,
     closeTimer: null,
     toastTimer: null,
+    copyTimer: null,
+    cardObserver: null,
     galleryPointer: null,
     pills: []
   };
@@ -296,12 +309,15 @@
     const tagHTML = old && disc > 0 ? '<span class="sale-tag">' + DASH_MINUS + disc + '%</span>' : '';
     const fitRow = shoes ? '' : '<div class="card__fitrow">' + fitStripHTML(p) + '</div>';
     const openLabel = 'Открыть карточку: ' + esc(p.name) + ', ' + p.art + (hasPhotos ? ', ' + p.n + ' фото' : ', фото по запросу');
+    const favOn = isFav(p.id);
+    const favBtn = '<button class="card__fav' + (favOn ? ' is-fav' : '') + '" type="button" data-fav="' + p.id + '" aria-pressed="' + (favOn ? 'true' : 'false') + '" aria-label="' + (favOn ? 'Убрать из избранного: ' : 'Добавить в избранное: ') + esc(p.name) + '"><svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg></button>';
 
-    return '<article class="card' + (p.stock ? '' : ' card--out') + '" data-id="' + p.id + '" data-cat="' + p.cat + '">'
+    return '<article class="card' + (p.stock ? '' : ' card--out') + (reduceMotion ? '' : ' card--enter') + '" data-id="' + p.id + '" data-cat="' + p.cat + '">'
       + '<div class="card__media">'
       + '<button class="card__open" type="button" data-open="' + p.id + '" aria-label="' + openLabel + '">'
       + mediaInner + '<span class="card__badges">' + catBadge + outBadge + '</span>' + photosBadge
       + '</button>'
+      + favBtn
       + '</div>'
       + '<div class="card__body">'
       + '<div class="card__meta"><span class="card__brand">' + esc(p.brand) + '</span><span class="card__art">' + p.art + '</span></div>'
@@ -337,7 +353,11 @@
     const fitOn = state.fitActive;
     const mask = fitMask(state.fit.height, state.fit.weight);
     const list = PRODUCTS.filter((p) => {
-      if (ui.category !== 'all' && p.cat !== ui.category) return false;
+      if (ui.category === 'fav') {
+        if (!isFav(p.id)) return false;
+      } else if (ui.category !== 'all' && p.cat !== ui.category) {
+        return false;
+      }
       return passesBaseFilters(p, tokens, fitOn, mask);
     });
     if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price || a.id - b.id);
@@ -353,12 +373,13 @@
     const tokens = queryTokens();
     const fitOn = state.fitActive;
     const mask = fitMask(state.fit.height, state.fit.weight);
-    const counts = { all: 0 };
+    const counts = { all: 0, fav: 0 };
     CATS.forEach((c) => { counts[c.id] = 0; });
     for (let i = 0; i < PRODUCTS.length; i++) {
       const p = PRODUCTS[i];
       if (!passesBaseFilters(p, tokens, fitOn, mask)) continue;
       counts.all++;
+      if (isFav(p.id)) counts.fav++;
       if (counts[p.cat] != null) counts[p.cat]++;
     }
     return counts;
@@ -367,7 +388,9 @@
   function initPills() {
     const box = $('#catPills');
     if (!box) return;
-    box.innerHTML = CATS.map((c) => '<button class="cat-pill" type="button" data-cat="' + c.id + '" aria-pressed="false"><span>' + esc(c.label) + '</span><span class="cat-pill__count">0</span></button>').join('');
+    const pillsHTML = CATS.map((c) => '<button class="cat-pill" type="button" data-cat="' + c.id + '" aria-pressed="false"><span>' + esc(c.label) + '</span><span class="cat-pill__count">0</span></button>');
+    pillsHTML.push('<button class="cat-pill cat-pill--fav" type="button" data-cat="fav" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg><span>Избранное</span><span class="cat-pill__count">0</span></button>');
+    box.innerHTML = pillsHTML.join('');
     ui.pills = $$('.cat-pill', box).map((el) => ({ el, id: el.dataset.cat, countEl: $('.cat-pill__count', el) }));
     box.addEventListener('click', (e) => {
       const btn = e.target.closest('.cat-pill');
@@ -378,6 +401,63 @@
     });
   }
 
+  function syncFavCounters() {
+    const totalFavs = state.favs.length;
+    const hBtn = $('#headerFavBtn');
+    const hCnt = $('#headerFavCount');
+    if (hBtn) {
+      hBtn.classList.toggle('has-favs', totalFavs > 0);
+      hBtn.classList.toggle('is-active', ui.category === 'fav');
+      hBtn.setAttribute('aria-label', totalFavs > 0 ? 'Избранное: ' + totalFavs : 'Открыть избранное');
+    }
+    if (hCnt) {
+      hCnt.textContent = totalFavs;
+      hCnt.hidden = totalFavs === 0;
+    }
+    const mCnt = $('#mobileFavCount');
+    if (mCnt) mCnt.textContent = totalFavs;
+    const favPill = ui.pills.find((x) => x.id === 'fav');
+    if (favPill) favPill.el.classList.toggle('has-favs', totalFavs > 0);
+  }
+
+  function triggerHeartPop(btn) {
+    if (!btn || reduceMotion) return;
+    btn.classList.remove('is-pop');
+    void btn.offsetWidth;
+    btn.classList.add('is-pop');
+  }
+
+  function toggleFav(id, triggerBtn) {
+    const p = byId.get(id);
+    if (!p) return;
+    const idx = state.favs.indexOf(id);
+    let added = false;
+    if (idx === -1) {
+      state.favs.push(id);
+      added = true;
+    } else {
+      state.favs.splice(idx, 1);
+    }
+    saveState();
+
+    // Update card button in place
+    const cardBtn = grid.querySelector('.card__fav[data-fav="' + id + '"]');
+    if (cardBtn) {
+      cardBtn.classList.toggle('is-fav', added);
+      cardBtn.setAttribute('aria-pressed', added ? 'true' : 'false');
+      cardBtn.setAttribute('aria-label', (added ? 'Убрать из избранного: ' : 'Добавить в избранное: ') + p.name);
+      if (added) triggerHeartPop(cardBtn);
+    }
+    // Update modal button if open for this item
+    if (ui.currentId === id) syncModalFav(p, added);
+    if (triggerBtn && triggerBtn !== cardBtn && added) triggerHeartPop(triggerBtn);
+
+    if (ui.category === 'fav') renderCatalog();
+    else { updatePills(); syncFavCounters(); }
+
+    toast(added ? 'Добавлено в избранное' : 'Убрано из избранного');
+  }
+
   function updatePills() {
     const counts = computeCounts();
     ui.pills.forEach(({ el, id, countEl }) => {
@@ -386,6 +466,7 @@
       el.classList.toggle('is-active', on);
       el.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    syncFavCounters();
   }
 
   function renderChips() {
@@ -411,15 +492,17 @@
     if (!isEmpty) return;
     const text = $('#emptyText');
     const resetFit = $('#emptyResetFit');
-    const hasOther = !!(ui.query.trim() || ui.brand !== 'all' || ui.category !== 'all' || ui.size !== 'all');
-    if (state.fitActive && hasOther) {
+    const hasOther = !!(ui.query.trim() || ui.brand !== 'all' || (ui.category !== 'all' && ui.category !== 'fav') || ui.size !== 'all');
+    if (ui.category === 'fav' && state.favs.length === 0) {
+      text.textContent = 'В избранном пока пусто. Нажимайте на сердечко на карточках вещей, чтобы сохранить то, что понравилось.';
+    } else if (state.fitActive && hasOther) {
       text.textContent = 'Среди вещей, подходящих под ваши параметры, ничего не нашлось. Снимите часть фильтров или измените рост и вес.';
     } else if (state.fitActive) {
       text.textContent = 'Для роста ' + state.fit.height + ' см и веса ' + state.fit.weight + ' кг в этой категории пока ничего не подошло. Измените параметры или снимите подбор.';
     } else if (ui.size !== 'all') {
       text.textContent = 'В размере ' + ui.size + ' сейчас ничего не нашлось среди выбранных фильтров. Сбросьте часть фильтров или выберите другой размер.';
     } else {
-      text.textContent = 'Попробуйте изменить запрос или сбросить фильтры — в каталоге 138 моделей.';
+      text.textContent = 'Попробуйте изменить запрос или сбросить фильтры — в каталоге ' + PRODUCTS.length + ' ' + plural(PRODUCTS.length, ['модель', 'модели', 'моделей']) + '.';
     }
     if (resetFit) resetFit.hidden = !state.fitActive;
   }
@@ -436,14 +519,64 @@
     resultCount.innerHTML = html;
   }
 
+  function observeCardEntrances() {
+    if (ui.cardObserver) {
+      ui.cardObserver.disconnect();
+      ui.cardObserver = null;
+    }
+    const cards = $$('.card.card--enter', grid);
+    if (!cards.length) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      cards.forEach((c) => c.classList.add('is-entered', 'is-settled'));
+      return;
+    }
+    const markEntered = (card, staggerIndex) => {
+      if (card.classList.contains('is-entered')) return;
+      const delay = Math.min(staggerIndex, 8) * 45;
+      card.style.setProperty('--enter-delay', delay + 'ms');
+      card.classList.add('is-entered');
+      window.setTimeout(() => card.classList.add('is-settled'), delay + 580);
+    };
+    const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    const immediate = [];
+    const deferred = [];
+    cards.forEach((c) => {
+      const rect = c.getBoundingClientRect();
+      if (rect.top < vh + 120 && rect.bottom > -120) immediate.push(c);
+      else deferred.push(c);
+    });
+    if (immediate.length) {
+      window.requestAnimationFrame(() => {
+        immediate.forEach((c, idx) => markEntered(c, idx));
+      });
+    }
+    if (!deferred.length) return;
+    let batchIdx = 0;
+    let resetScheduled = false;
+    ui.cardObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        obs.unobserve(entry.target);
+        markEntered(entry.target, batchIdx++);
+      });
+      if (!resetScheduled) {
+        resetScheduled = true;
+        window.requestAnimationFrame(() => { batchIdx = 0; resetScheduled = false; });
+      }
+    }, { threshold: 0.04, rootMargin: '80px 0px 80px 0px' });
+    deferred.forEach((c) => ui.cardObserver.observe(c));
+  }
+
   function renderCards(list) {
     if (!list.length) {
+      if (ui.cardObserver) { ui.cardObserver.disconnect(); ui.cardObserver = null; }
       grid.innerHTML = '';
       grid.hidden = true;
       return;
     }
     grid.hidden = false;
     grid.innerHTML = list.map(cardHTML).join('');
+    observeCardEntrances();
   }
 
   function renderCatalog() {
@@ -814,6 +947,11 @@
     });
 
     grid.addEventListener('click', (e) => {
+      const favBtn = e.target.closest('.card__fav');
+      if (favBtn) {
+        toggleFav(+favBtn.dataset.fav, favBtn);
+        return;
+      }
       const sizeBtn = e.target.closest('.size-chip');
       if (sizeBtn) {
         const card = sizeBtn.closest('.card');
@@ -830,6 +968,64 @@
         if (prod) openModal(prod.id, openBtn);
       }
     });
+
+    // Эпичный 3D-наклон и динамический световой блик на карточках (desktop)
+    const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (canHover && !reduceMotion) {
+      let activeCard = null;
+      let rafId = 0;
+      let lastX = 0;
+      let lastY = 0;
+      const resetCard = (card) => {
+        if (!card) return;
+        card.classList.remove('is-tilting');
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      };
+      const applyTilt = () => {
+        rafId = 0;
+        if (!activeCard) return;
+        const rect = activeCard.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = clamp((lastX - rect.left) / rect.width, 0, 1);
+        const py = clamp((lastY - rect.top) / rect.height, 0, 1);
+        activeCard.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        activeCard.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        const ry = (px - 0.5) * 9;
+        const rx = (0.5 - py) * 7.5;
+        activeCard.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+        activeCard.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+      };
+      grid.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const card = e.target.closest('.card');
+        if (card !== activeCard) {
+          resetCard(activeCard);
+          activeCard = card;
+          if (activeCard) activeCard.classList.add('is-tilting');
+        }
+        if (!activeCard) return;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (!rafId) rafId = window.requestAnimationFrame(applyTilt);
+      });
+      grid.addEventListener('pointerleave', () => {
+        if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
+        resetCard(activeCard);
+        activeCard = null;
+      });
+    }
+
+    const openFavoritesView = () => {
+      setMenu(false);
+      ui.category = ui.category === 'fav' ? 'all' : 'fav';
+      renderCatalog();
+      scrollToCatalog(0);
+    };
+    const headerFavBtn = $('#headerFavBtn');
+    const mobileFavBtn = $('#mobileFavBtn');
+    if (headerFavBtn) headerFavBtn.addEventListener('click', openFavoritesView);
+    if (mobileFavBtn) mobileFavBtn.addEventListener('click', openFavoritesView);
   }
 
   /* ---------- Тост, меню, скролл, анимации ---------- */
@@ -1057,11 +1253,52 @@
     setGalleryIndex(0, false);
   }
 
+  function syncModalFav(p, pop) {
+    const btn = $('#modalFavBtn');
+    const lbl = $('#modalFavLabel');
+    if (!btn || !p) return;
+    const favOn = isFav(p.id);
+    btn.classList.toggle('is-fav', favOn);
+    btn.setAttribute('aria-pressed', favOn ? 'true' : 'false');
+    btn.setAttribute('aria-label', (favOn ? 'Убрать из избранного: ' : 'Добавить в избранное: ') + p.name);
+    if (lbl) lbl.textContent = favOn ? 'В избранном' : 'В избранное';
+    if (pop && favOn) triggerHeartPop(btn);
+  }
+
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return fallbackCopy(text);
+  }
+
+  function fallbackCopy(text) {
+    return new Promise((resolve, reject) => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.pointerEvents = 'none';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
   function fillModalInfo(p) {
     const set = (sel, val) => { const el = $(sel); if (el) el.textContent = val; };
     set('#modalBrand', p.brand);
     set('#modalArt', p.art);
     set('#modalTitle', p.name);
+    syncModalFav(p, false);
     const status = $('#modalStatus');
     if (status) {
       status.className = 'modal__status ' + (p.stock ? 'is-in' : 'is-out');
@@ -1072,6 +1309,18 @@
     if (feats) {
       feats.innerHTML = p.feats.map((f) => '<li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg><span>' + esc(f) + '</span></li>').join('');
     }
+    const adDetails = $('#modalAdDetails');
+    const adText = $('#modalAdText');
+    const adCopyBtn = $('#modalAdCopy');
+    const adCopyText = $('#modalAdCopyText');
+    if (adDetails) {
+      adDetails.open = false;
+      adDetails.hidden = !p.adDesc;
+    }
+    if (adText) adText.textContent = p.adDesc || '';
+    if (adCopyBtn) adCopyBtn.classList.remove('is-copied');
+    if (adCopyText) adCopyText.textContent = 'Скопировать описание';
+    window.clearTimeout(ui.copyTimer);
     set('#modalPrice', fmtPrice(p.price));
     const hasOld = !!(p.stock && p.old && p.old > p.price);
     const oldEl = $('#modalOld');
@@ -1358,6 +1607,33 @@
     if (!modal) return;
     const closeBtn = $('#modalClose');
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    const modalFavBtn = $('#modalFavBtn');
+    if (modalFavBtn) {
+      modalFavBtn.addEventListener('click', () => {
+        const p = currentProduct();
+        if (p) toggleFav(p.id, modalFavBtn);
+      });
+    }
+    const modalAdCopy = $('#modalAdCopy');
+    if (modalAdCopy) {
+      modalAdCopy.addEventListener('click', () => {
+        const p = currentProduct();
+        if (!p || !p.adDesc) return;
+        const lbl = $('#modalAdCopyText');
+        copyTextToClipboard(p.adDesc).then(() => {
+          modalAdCopy.classList.add('is-copied');
+          if (lbl) lbl.textContent = 'Скопировано!';
+          toast('Описание скопировано — можно вставлять в объявление');
+          window.clearTimeout(ui.copyTimer);
+          ui.copyTimer = window.setTimeout(() => {
+            modalAdCopy.classList.remove('is-copied');
+            if (lbl) lbl.textContent = 'Скопировать описание';
+          }, 2200);
+        }).catch(() => {
+          toast('Не удалось скопировать — выделите текст вручную');
+        });
+      });
+    }
     const backdrop = $('.modal__backdrop', modal);
     if (backdrop) backdrop.addEventListener('click', closeModal);
     if (galleryPrev) galleryPrev.addEventListener('click', () => setGalleryIndex(ui.galleryIndex - 1, true));

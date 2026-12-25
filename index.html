@@ -7,7 +7,7 @@
   <meta name="description" content="STREET.SHOP (ST.SHOP) — streetwear, кроссовки, худи и пуховики в наличии. Реальные размеры, живые фото, подбор по росту и весу, заказ в Telegram @STREETshop35.">
   <meta name="theme-color" content="#0b0c0e">
   <meta property="og:title" content="STREET.SHOP — выгляди на улице как дома">
-  <meta property="og:description" content="138 моделей, 1 126 живых фото. Реальные размеры в наличии, подбор одежды по росту и весу и заказ в Telegram @STREETshop35.">
+  <meta property="og:description" content="167 моделей, 1 331 живое фото. Реальные размеры в наличии, подбор одежды по росту и весу и заказ в Telegram @STREETshop35.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,16 +39,19 @@
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
   </svg>
 
   <!-- Бегущая строка -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker__track">
       <div class="ticker__group">
-        <span>В наличии 137 моделей</span><i></i><span>1 126 живых фото</span><i></i><span>Подбор по росту и весу</span><i></i><span>Заказ в Telegram @STREETshop35</span><i></i><span>48 брендов</span><i></i><span>Цены от 1 290 ₽</span><i></i>
+        <span>В наличии 165 моделей</span><i></i><span>1 331 живое фото</span><i></i><span>Подбор по росту и весу</span><i></i><span>Заказ в Telegram @STREETshop35</span><i></i><span>59 брендов</span><i></i><span>Цены от 1 290 ₽</span><i></i>
       </div>
       <div class="ticker__group">
-        <span>В наличии 137 моделей</span><i></i><span>1 126 живых фото</span><i></i><span>Подбор по росту и весу</span><i></i><span>Заказ в Telegram @STREETshop35</span><i></i><span>48 брендов</span><i></i><span>Цены от 1 290 ₽</span><i></i>
+        <span>В наличии 165 моделей</span><i></i><span>1 331 живое фото</span><i></i><span>Подбор по росту и весу</span><i></i><span>Заказ в Telegram @STREETshop35</span><i></i><span>59 брендов</span><i></i><span>Цены от 1 290 ₽</span><i></i>
       </div>
     </div>
   </div>
@@ -73,6 +76,11 @@
         <a href="#faq">Вопросы</a>
       </nav>
       <div class="header__actions">
+        <button class="btn btn--ghost header__fav" id="headerFavBtn" type="button" aria-label="Открыть избранное">
+          <svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg>
+          <span class="header__fav-label">Избранное</span>
+          <span class="fav-badge" id="headerFavCount" hidden>0</span>
+        </button>
         <a class="btn btn--lime header__tg" href="https://t.me/STREETshop35" target="_blank" rel="noopener" aria-label="Написать в Telegram @STREETshop35">
           <svg class="ico" aria-hidden="true"><use href="#i-send"></use></svg><span>Telegram</span>
         </a>
@@ -84,7 +92,8 @@
     </div>
     <div class="mobile-menu" id="mobileMenu" hidden>
       <nav class="container mobile-menu__inner" aria-label="Мобильная навигация">
-        <a href="#catalog">Каталог <span>138</span></a>
+        <a href="#catalog">Каталог <span>167</span></a>
+        <button class="mobile-menu__fav" id="mobileFavBtn" type="button">Избранное <span id="mobileFavCount">0</span></button>
         <a href="#fit">Подбор по фигуре</a>
         <a href="#how">Как заказать</a>
         <a href="#faq">Вопросы</a>
@@ -111,9 +120,9 @@
             <a class="btn btn--ghost btn--lg" href="#fit"><svg class="ico" aria-hidden="true"><use href="#i-sliders"></use></svg> Подобрать по фигуре</a>
           </div>
           <dl class="hero__mini">
-            <div><dt>138</dt><dd>моделей</dd></div>
-            <div><dt>1 126</dt><dd>живых фото</dd></div>
-            <div><dt>137</dt><dd>в наличии</dd></div>
+            <div><dt>167</dt><dd>моделей</dd></div>
+            <div><dt>1 331</dt><dd>живое фото</dd></div>
+            <div><dt>165</dt><dd>в наличии</dd></div>
           </dl>
         </div>
 
@@ -151,10 +160,10 @@
     <section class="stats" aria-label="STREET.SHOP в цифрах">
       <div class="container">
         <div class="stats__grid">
-          <div class="stat reveal"><span class="stat__num" data-count="138">138</span><span class="stat__label">моделей в каталоге</span></div>
-          <div class="stat reveal"><span class="stat__num" data-count="137">137</span><span class="stat__label">вещей в наличии</span></div>
-          <div class="stat reveal"><span class="stat__num" data-count="1126" data-format="space">1 126</span><span class="stat__label">живых фотографий</span></div>
-          <div class="stat reveal"><span class="stat__num" data-count="48">48</span><span class="stat__label">брендов</span></div>
+          <div class="stat reveal"><span class="stat__num" data-count="167">167</span><span class="stat__label">моделей в каталоге</span></div>
+          <div class="stat reveal"><span class="stat__num" data-count="165">165</span><span class="stat__label">вещей в наличии</span></div>
+          <div class="stat reveal"><span class="stat__num" data-count="1331" data-format="space">1 331</span><span class="stat__label">живых фотографий</span></div>
+          <div class="stat reveal"><span class="stat__num" data-count="59">59</span><span class="stat__label">брендов</span></div>
           <div class="stat reveal"><span class="stat__num" data-count="11">11</span><span class="stat__label">категорий</span></div>
         </div>
       </div>
@@ -224,7 +233,7 @@
             <p class="eyebrow"><span class="eyebrow__num">02</span> Каталог</p>
             <h2 class="section-title" id="catalogTitle">Выбирай <span class="accent">своё.</span></h2>
           </div>
-          <p class="section-lead">138 моделей, 137 в наличии. Реальные размеры в наличии у каждой модели, а все фотографии сняты на складе: открывайте карточку и листайте галерею.</p>
+          <p class="section-lead">167 моделей, 165 в наличии. Реальные размеры в наличии у каждой модели, а все фотографии сняты на складе: открывайте карточку, листайте галерею и копируйте готовое описание.</p>
         </div>
 
         <div class="toolbar">
@@ -269,7 +278,7 @@
         <div class="empty" id="emptyState" hidden>
           <div class="empty__icon"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></div>
           <h3>Ничего не нашлось</h3>
-          <p id="emptyText">Попробуйте изменить запрос или сбросить фильтры — в каталоге 138 моделей.</p>
+          <p id="emptyText">Попробуйте изменить запрос или сбросить фильтры — в каталоге 167 моделей.</p>
           <div class="empty__actions">
             <button class="btn btn--lime" id="emptyReset" type="button">Сбросить фильтры</button>
             <button class="btn btn--ghost" id="emptyResetFit" type="button" hidden>Снять подбор по фигуре</button>
@@ -320,15 +329,15 @@
         <div class="perks reveal">
           <div class="perk">
             <span class="perk__icon" aria-hidden="true"><svg class="ico"><use href="#i-image"></use></svg></span>
-            <div><strong>1 126 живых фото</strong><span>Каждая модель снята на складе</span></div>
+            <div><strong>1 331 живое фото</strong><span>Каждая модель снята на складе</span></div>
           </div>
           <div class="perk">
             <span class="perk__icon" aria-hidden="true"><svg class="ico"><use href="#i-check"></use></svg></span>
-            <div><strong>137 из 138 в наличии</strong><span>Актуальный статус в каждой карточке</span></div>
+            <div><strong>165 из 167 в наличии</strong><span>Актуальный статус в каждой карточке</span></div>
           </div>
           <div class="perk">
             <span class="perk__icon" aria-hidden="true"><svg class="ico"><use href="#i-shield"></use></svg></span>
-            <div><strong>48 брендов</strong><span>От Stone Island до Casablanca</span></div>
+            <div><strong>59 брендов</strong><span>От Stone Island до Casablanca</span></div>
           </div>
           <div class="perk">
             <span class="perk__icon" aria-hidden="true"><svg class="ico"><use href="#i-sliders"></use></svg></span>
@@ -362,7 +371,7 @@
           </details>
           <details class="faq-item">
             <summary>Все ли вещи в наличии?<span class="faq-item__icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"></use></svg></span></summary>
-            <div class="faq-item__body"><p>В наличии 137 моделей из 138. Если вещь закончилась, карточка помечается «Нет в наличии», а кнопка меняется на «Уточнить наличие»: напишите нам — проверим, не появилась ли модель снова, или предложим аналог.</p></div>
+            <div class="faq-item__body"><p>В наличии 165 моделей из 167. Если вещь закончилась, карточка помечается «Нет в наличии», а кнопка меняется на «Уточнить наличие»: напишите нам — проверим, не появилась ли модель снова, или предложим аналог.</p></div>
           </details>
           <details class="faq-item">
             <summary>У одной модели нет фото — её можно заказать?<span class="faq-item__icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"></use></svg></span></summary>
@@ -467,11 +476,35 @@
         </div>
 
         <div class="modal__info">
-          <p class="modal__meta"><span class="modal__brand" id="modalBrand"></span><span class="modal__art" id="modalArt"></span></p>
+          <p class="modal__meta">
+            <span class="modal__brand" id="modalBrand"></span>
+            <span class="modal__art" id="modalArt"></span>
+            <button class="modal__fav" id="modalFavBtn" type="button" aria-pressed="false" aria-label="Добавить в избранное">
+              <svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg>
+              <span id="modalFavLabel">В избранное</span>
+            </button>
+          </p>
           <h2 class="modal__title" id="modalTitle"></h2>
           <div class="modal__status" id="modalStatus"></div>
           <p class="modal__desc" id="modalDesc"></p>
           <ul class="modal__feats" id="modalFeats"></ul>
+          <details class="ad-desc" id="modalAdDetails">
+            <summary class="ad-desc__summary">
+              <span class="ad-desc__title">
+                <svg class="ico" aria-hidden="true"><use href="#i-file-text"></use></svg>
+                <span>Описание для объявления</span>
+              </span>
+              <span class="ad-desc__badge">Для дроперов</span>
+              <svg class="ico ad-desc__chev" aria-hidden="true"><use href="#i-chev-down"></use></svg>
+            </summary>
+            <div class="ad-desc__body">
+              <p class="ad-desc__text" id="modalAdText"></p>
+              <button class="btn btn--dark btn--sm ad-desc__copy" id="modalAdCopy" type="button">
+                <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <span id="modalAdCopyText">Скопировать описание</span>
+              </button>
+            </div>
+          </details>
           <div class="modal__price">
             <strong class="modal__price-now" id="modalPrice"></strong>
             <s class="modal__price-old" id="modalOld"></s>
