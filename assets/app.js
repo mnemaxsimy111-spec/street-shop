@@ -575,6 +575,19 @@
   const brandSelect = $('#brandSelect');
   const sizeSelect = $('#sizeSelect');
   const sortSelect = $('#sortSelect');
+  const sortQuick = $('#sortQuick');
+
+  function syncSortUI() {
+    const val = SORTS.indexOf(state.sort) !== -1 ? state.sort : 'default';
+    if (sortSelect) sortSelect.value = val;
+    if (sortQuick) {
+      $$('.sort-quick__btn', sortQuick).forEach((btn) => {
+        const on = btn.dataset.sort === val;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+  }
 
   function setRangeFill(range) {
     if (!range) return;
@@ -677,7 +690,7 @@
     searchClear.hidden = true;
     brandSelect.value = 'all';
     if (sizeSelect) sizeSelect.value = 'all';
-    sortSelect.value = 'default';
+    syncSortUI();
     if (opts.fromModal) closeModal();
     syncFitInputs();
     updateFitUI();
@@ -802,7 +815,7 @@
     brandSelect.value = 'all';
     if (sizeSelect) sizeSelect.value = 'all';
     state.sort = 'default';
-    sortSelect.value = 'default';
+    syncSortUI();
     state.fitActive = false;
     saveState();
     renderCatalog();
@@ -812,13 +825,28 @@
   function bindCatalog() {
     brandSelect.value = 'all';
     if (sizeSelect) sizeSelect.value = 'all';
-    sortSelect.value = SORTS.indexOf(state.sort) !== -1 ? state.sort : 'default';
+    syncSortUI();
 
     sortSelect.addEventListener('change', () => {
       state.sort = sortSelect.value;
       saveState();
+      syncSortUI();
       renderCatalog();
     });
+    if (sortQuick) {
+      sortQuick.addEventListener('click', (e) => {
+        const btn = e.target.closest('.sort-quick__btn');
+        if (!btn) return;
+        const next = state.sort === btn.dataset.sort ? 'default' : btn.dataset.sort;
+        state.sort = next;
+        saveState();
+        syncSortUI();
+        renderCatalog();
+        if (next === 'price-asc') toast('Сначала самые дешёвые товары');
+        else if (next === 'price-desc') toast('Сначала самые дорогие товары');
+        else toast('Порядок по каталогу');
+      });
+    }
     brandSelect.addEventListener('change', () => {
       ui.brand = brandSelect.value;
       renderCatalog();

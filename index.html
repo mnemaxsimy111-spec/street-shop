@@ -256,8 +256,8 @@
             <label class="sr-only" for="sortSelect">Сортировка</label>
             <select id="sortSelect">
               <option value="default">По каталогу</option>
-              <option value="price-asc">Сначала дешевле</option>
-              <option value="price-desc">Сначала дороже</option>
+              <option value="price-asc">Цена: от дешёвых к дорогим</option>
+              <option value="price-desc">Цена: от дорогих к дешёвым</option>
               <option value="discount">Больше скидка</option>
               <option value="photos">Больше фото</option>
               <option value="name">Название: А–Я</option>
@@ -272,6 +272,10 @@
           <div class="catalog__meta-left">
             <p class="catalog__count" id="resultCount" aria-live="polite">Загружаем каталог…</p>
             <span class="live-pill" id="liveStatus" hidden><i aria-hidden="true"></i><span id="liveStatusText"></span></span>
+            <div class="sort-quick" id="sortQuick" role="group" aria-label="Быстрая сортировка по цене">
+              <button class="sort-quick__btn" type="button" data-sort="price-asc" aria-pressed="false">Цена: ↑ от дешёвых</button>
+              <button class="sort-quick__btn" type="button" data-sort="price-desc" aria-pressed="false">↓ от дорогих</button>
+            </div>
           </div>
           <div class="chips" id="activeChips"></div>
         </div>
