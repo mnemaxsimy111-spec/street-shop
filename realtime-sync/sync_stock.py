@@ -634,15 +634,33 @@ def fetch_upstream(api_url):
     return None
 
 
+def calc_opt_price(src, opt_markup):
+    raw_ws = src.get('wholesale_price')
+    if raw_ws is None:
+        return None
+    try:
+        ws = float(raw_ws)
+    except (TypeError, ValueError):
+        return None
+    if ws <= 0:
+        return None
+    opt_p = round(ws) + opt_markup
+    if opt_p < MIN_PRICE or opt_p > MAX_PRICE:
+        return None
+    return opt_p
+
+
 def update_index_html_all_counts(meta):
     total = int(meta['total'])
     in_stock = int(meta['inStock'])
+    opt_total = int(meta.get('optTotal', 0))
     photos = int(meta['photos'])
     brands = int(meta['brands'])
     photos_fmt = fmt_space(photos)
     photo_phrase = f'{photos_fmt} {plural(photos, ["живое фото", "живых фото", "живых фото"])}'
     model_total_word = plural(total, ['модель', 'модели', 'моделей'])
     model_stock_word = plural(in_stock, ['модель', 'модели', 'моделей'])
+    opt_word = plural(opt_total, ['модель', 'модели', 'моделей'])
     brand_word = plural(brands, ['бренд', 'бренда', 'брендов'])
 
     with open(INDEX_HTML_PATH, encoding='utf-8') as f:
@@ -739,6 +757,16 @@ def update_index_html_all_counts(meta):
         f'В наличии {in_stock} {model_stock_word} из {total}.',
         updated,
     )
+    updated = re.sub(
+        r'(<span data-mode-count="drop">)\d+(</span>\s*модел(?:ь|и|ей))',
+        rf'\g<1>{in_stock}</span> {model_stock_word}',
+        updated,
+    )
+    updated = re.sub(
+        r'(<span data-mode-count="opt">)\d+(</span>\s*модел(?:ь|и|ей))',
+        rf'\g<1>{opt_total}</span> {opt_word}',
+        updated,
+    )
 
     if updated == html:
         return False
@@ -761,6 +789,10 @@ def main():
         markup = max(0, min(50000, int(os.environ.get('PRICE_MARKUP', '400').strip() or '400')))
     except ValueError:
         markup = 400
+    try:
+        opt_markup = max(0, min(50000, int(os.environ.get('OPT_PRICE_MARKUP', '250').strip() or '250')))
+    except ValueError:
+        opt_markup = 250
 
     # Загружаем солёную карту хэшей (предпочтительно) или legacy ITEM_MAP_PART_*
     try:
@@ -835,11 +867,12 @@ def main():
                 raw_in_stock = src.get('is_in_stock') is True
                 sizes = sanitize_sizes(src.get('sizes')) if raw_in_stock else []
                 stock = raw_in_stock and bool(sizes)
+                opt_price = calc_opt_price(src, opt_markup) if stock else None
                 if stock:
                     valid_in_stock += 1
-                    staged_updates.append((p, stock, sizes, price))
+                    staged_updates.append((p, stock, sizes, price, opt_price))
                 else:
-                    staged_updates.append((p, False, [], price))
+                    staged_updates.append((p, False, [], price, None))
                     to_remove_arts.add(art)
             else:
                 if src.get('is_in_stock') is True and sanitize_sizes(src.get('sizes')):
@@ -864,11 +897,12 @@ def main():
             raw_in_stock = src.get('is_in_stock') is True
             sizes = sanitize_sizes(src.get('sizes')) if raw_in_stock else []
             stock = raw_in_stock and bool(sizes)
+            opt_price = calc_opt_price(src, opt_markup) if stock else None
             if stock:
                 valid_in_stock += 1
-                staged_updates.append((p, stock, sizes, price))
+                staged_updates.append((p, stock, sizes, price, opt_price))
             else:
-                staged_updates.append((p, False, [], price))
+                staged_updates.append((p, False, [], price, None))
                 to_remove_arts.add(art)
 
     # Circuit breaker: защита от пустого или битого ответа
@@ -896,13 +930,18 @@ def main():
         return 0
 
     changed_existing = 0
-    for p, stock, sizes, price in staged_updates:
+    for p, stock, sizes, price, opt_price in staged_updates:
         if p['art'] in to_remove_arts:
             continue
-        if p['stock'] != stock or p['price'] != price or p['sizes'] != sizes:
+        cur_opt = p.get('optPrice')
+        if p['stock'] != stock or p['price'] != price or p['sizes'] != sizes or cur_opt != opt_price:
             p['stock'] = stock
             p['sizes'] = sizes
             p['price'] = price
+            if opt_price is not None:
+                p['optPrice'] = opt_price
+            else:
+                p.pop('optPrice', None)
             if p['cat'] != 'shoes':
                 p['fit'] = calc_fit(p['cat'], stock, sizes)
             rebuild_ad_desc(p)
@@ -994,6 +1033,9 @@ def main():
                     'price': price,
                     'sizes': sizes,
                 }
+                new_opt = calc_opt_price(src, opt_markup)
+                if new_opt is not None:
+                    item['optPrice'] = new_opt
                 rec = src.get('recommended_price')
                 if rec is not None:
                     try:
@@ -1027,8 +1069,12 @@ def main():
 
     new_in_stock = sum(1 for p in products if p.get('stock'))
     prices = [p['price'] for p in products]
+    opt_prices = [p['optPrice'] for p in products if isinstance(p.get('optPrice'), int) and p['optPrice'] > 0]
     meta['total'] = len(products)
     meta['inStock'] = new_in_stock
+    meta['optTotal'] = len(opt_prices)
+    meta['optPriceFrom'] = min(opt_prices) if opt_prices else 0
+    meta['optPriceTo'] = max(opt_prices) if opt_prices else 0
     meta['photos'] = sum(int(p.get('n', 0)) for p in products)
     meta['brands'] = len({p['brand'] for p in products})
     meta['priceFrom'] = min(prices) if prices else 0

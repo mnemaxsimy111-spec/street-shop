@@ -103,6 +103,22 @@
   </header>
 
   <main>
+    <!-- Переключатель Дроп / Опт каталог -->
+    <div class="mode-bar" role="region" aria-label="Выбор каталога: Дроп или Опт">
+      <div class="container mode-bar__inner">
+        <div class="mode-switch" id="modeSwitchTop" role="tablist" aria-label="Режим каталога">
+          <button class="mode-switch__btn is-active" type="button" role="tab" data-mode="drop" aria-selected="true">
+            <span class="mode-switch__title">Дроп каталог</span>
+            <span class="mode-switch__meta"><span data-mode-count="drop">187</span> моделей · от 1 шт.</span>
+          </button>
+          <button class="mode-switch__btn" type="button" role="tab" data-mode="opt" aria-selected="false">
+            <span class="mode-switch__title">Опт каталог</span>
+            <span class="mode-switch__meta"><span data-mode-count="opt">152</span> модели · от 7 шт.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Hero -->
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero__bg" aria-hidden="true"></div>
@@ -234,6 +250,22 @@
             <h2 class="section-title" id="catalogTitle">Выбирай <span class="accent">своё.</span></h2>
           </div>
           <p class="section-lead">187 моделей, 187 в наличии. Реальные размеры в наличии у каждой модели, а все фотографии сняты на складе: открывайте карточку, листайте галерею и копируйте готовое описание.</p>
+        </div>
+
+        <div class="mode-switch mode-switch--catalog" id="modeSwitchCatalog" role="group" aria-label="Переключить каталог: Дроп или Опт">
+          <button class="mode-switch__btn is-active" type="button" data-mode="drop" aria-pressed="true">
+            <span class="mode-switch__title">Дроп каталог</span>
+            <span class="mode-switch__meta"><span data-mode-count="drop">187</span> моделей · от 1 шт.</span>
+          </button>
+          <button class="mode-switch__btn" type="button" data-mode="opt" aria-pressed="false">
+            <span class="mode-switch__title">Опт каталог</span>
+            <span class="mode-switch__meta"><span data-mode-count="opt">152</span> модели · от 7 шт.</span>
+          </button>
+        </div>
+
+        <div class="opt-banner" id="optBanner" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>
+          <p><strong>Оптовый каталог: от 7 шт. или по договорённости</strong> — можно собирать любые разные товары и модели (например, несколько разных худи). Показаны позиции, доступные к опту; точные условия и наличие подтвердит менеджер в <a href="https://t.me/STREETshop35" target="_blank" rel="noopener">@STREETshop35</a>.</p>
         </div>
 
         <div class="toolbar">
@@ -516,6 +548,8 @@
             <strong class="modal__price-now" id="modalPrice"></strong>
             <s class="modal__price-old" id="modalOld"></s>
             <span class="sale-tag" id="modalDiscount"></span>
+            <span class="opt-tag" id="modalOptTag" hidden>ОПТ · от 7 шт.</span>
+            <span class="modal__price-ref" id="modalDropRef" hidden></span>
           </div>
           <div class="modal__params" id="modalParams"></div>
           <div class="modal__order">

@@ -19,6 +19,7 @@
   const META = DATA.meta;
   const TG_URL = META.telegramUrl || 'https://t.me/STREETshop35';
   const STORAGE_KEY = 'stshop_state_v1';
+  const MODES = ['drop', 'opt'];
   const SORTS = ['default', 'price-asc', 'price-desc', 'discount', 'photos', 'name'];
   const DEFAULT_FIT = { height: 178, weight: 75 };
   const FIT_RANGE = { height: { min: 130, max: 220 }, weight: { min: 35, max: 200 } };
@@ -87,7 +88,7 @@
 
   /* ---------- Состояние и localStorage ---------- */
   function defaultState() {
-    return { fit: { height: DEFAULT_FIT.height, weight: DEFAULT_FIT.weight }, fitTouched: false, fitActive: false, sizes: {}, favs: [], sort: 'default' };
+    return { mode: 'drop', fit: { height: DEFAULT_FIT.height, weight: DEFAULT_FIT.weight }, fitTouched: false, fitActive: false, sizes: {}, favs: [], sort: 'default' };
   }
 
   function isValidHeight(h) { return Number.isInteger(h) && h >= FIT_RANGE.height.min && h <= FIT_RANGE.height.max; }
@@ -98,35 +99,42 @@
     const base = defaultState();
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return base;
-      const saved = JSON.parse(raw);
-      if (!saved || typeof saved !== 'object') return base;
-      if (saved.fit && isValidFit(saved.fit.height, saved.fit.weight)) {
-        base.fit = { height: Math.round(+saved.fit.height), weight: Math.round(+saved.fit.weight) };
-      }
-      base.fitTouched = saved.fitTouched === true;
-      base.fitActive = saved.fitActive === true;
-      if (base.fitActive) base.fitTouched = true;
-      if (saved.sizes && typeof saved.sizes === 'object') {
-        Object.keys(saved.sizes).forEach((key) => {
-          const p = byId.get(+key);
-          if (!p || !Array.isArray(p.sizes) || !p.sizes.length) return;
-          const val = saved.sizes[key] == null ? '' : String(saved.sizes[key]);
-          if (val && p.sizes.indexOf(val) !== -1) base.sizes[p.id] = val;
-        });
-      }
-      if (Array.isArray(saved.favs)) {
-        const seen = new Set();
-        saved.favs.forEach((id) => {
-          const num = +id;
-          if (byId.has(num) && !seen.has(num)) {
-            seen.add(num);
-            base.favs.push(num);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (saved && typeof saved === 'object') {
+          if (saved.fit && isValidFit(saved.fit.height, saved.fit.weight)) {
+            base.fit = { height: Math.round(+saved.fit.height), weight: Math.round(+saved.fit.weight) };
           }
-        });
+          base.fitTouched = saved.fitTouched === true;
+          base.fitActive = saved.fitActive === true;
+          if (base.fitActive) base.fitTouched = true;
+          if (saved.sizes && typeof saved.sizes === 'object') {
+            Object.keys(saved.sizes).forEach((key) => {
+              const p = byId.get(+key);
+              if (!p || !Array.isArray(p.sizes) || !p.sizes.length) return;
+              const val = saved.sizes[key] == null ? '' : String(saved.sizes[key]);
+              if (val && p.sizes.indexOf(val) !== -1) base.sizes[p.id] = val;
+            });
+          }
+          if (Array.isArray(saved.favs)) {
+            const seen = new Set();
+            saved.favs.forEach((id) => {
+              const num = +id;
+              if (byId.has(num) && !seen.has(num)) {
+                seen.add(num);
+                base.favs.push(num);
+              }
+            });
+          }
+          if (typeof saved.sort === 'string' && SORTS.indexOf(saved.sort) !== -1) base.sort = saved.sort;
+          if (typeof saved.mode === 'string' && MODES.indexOf(saved.mode) !== -1) base.mode = saved.mode;
+        }
       }
-      if (typeof saved.sort === 'string' && SORTS.indexOf(saved.sort) !== -1) base.sort = saved.sort;
     } catch (err) { /* localStorage недоступен — работаем без сохранения */ }
+    try {
+      const m = new URLSearchParams(window.location.search).get('mode');
+      if (m && MODES.indexOf(m) !== -1) base.mode = m;
+    } catch (err) {}
     return base;
   }
 
@@ -136,6 +144,9 @@
 
   const state = loadState();
   const isFav = (id) => state.favs.indexOf(id) !== -1;
+  const isOpt = () => state.mode === 'opt';
+  const hasOptPrice = (p) => typeof p.optPrice === 'number' && Number.isFinite(p.optPrice) && p.optPrice > 0;
+  const unitPrice = (p) => (isOpt() && hasOptPrice(p) ? p.optPrice : p.price);
 
   // UI-состояние, которое не сохраняется между визитами.
   const ui = {
@@ -211,15 +222,20 @@
   function buildMessage(p) {
     const lines = [];
     const size = selectedSize(p);
-    lines.push(p.stock ? 'Здравствуйте! Хочу заказать:' : 'Здравствуйте! Хочу уточнить наличие:');
+    const optMode = isOpt() && hasOptPrice(p);
+    if (optMode) {
+      lines.push('Здравствуйте! Интересует оптовый заказ (от 7 шт. / по договорённости):');
+    } else {
+      lines.push(p.stock ? 'Здравствуйте! Хочу заказать:' : 'Здравствуйте! Хочу уточнить наличие:');
+    }
     lines.push('• Товар: ' + p.name);
     lines.push('• Артикул: ' + p.art);
-    lines.push('• Цена: ' + fmtPriceText(p.price));
+    lines.push(optMode ? '• Оптовая цена: ' + fmtPriceText(p.optPrice) + '/шт.' : '• Цена: ' + fmtPriceText(p.price));
     if (p.cat === 'shoes') {
       lines.push('• Размер (EU): ' + (size != null ? size : 'уточнить'));
     } else {
       lines.push('• Размер: ' + (size != null ? size : 'уточнить'));
-      if (state.fitTouched) {
+      if (!optMode && state.fitTouched) {
         lines.push('• Рост: ' + state.fit.height + ' см, вес: ' + state.fit.weight + ' кг');
       }
     }
@@ -282,10 +298,12 @@
 
   function cardHTML(p) {
     const shoes = p.cat === 'shoes';
-    const ctaText = p.stock ? 'Заказать в Telegram' : 'Уточнить наличие';
+    const optMode = isOpt() && hasOptPrice(p);
+    const ctaText = !p.stock ? 'Уточнить наличие' : (optMode ? 'Заказать опт в Telegram' : 'Заказать в Telegram');
     const ctaClass = p.stock ? 'btn--lime' : 'btn--out';
     const cat = catLabel(p.cat);
-    const hasOld = !!(p.stock && p.old && p.old > p.price);
+    const shownPrice = optMode ? p.optPrice : p.price;
+    const hasOld = !optMode && !!(p.stock && p.old && p.old > p.price);
     const old = hasOld ? p.old : 0;
     const disc = hasOld ? discountPct(p) : 0;
     const hasPhotos = p.n > 0;
@@ -306,7 +324,9 @@
         + '<span class="card__zoom" aria-hidden="true"><svg class="ico"><use href="#i-arrow-up-right"></use></svg></span>'
       : '';
     const oldHTML = old ? '<s class="price-old">' + fmtPrice(old) + '</s>' : '';
-    const tagHTML = old && disc > 0 ? '<span class="sale-tag">' + DASH_MINUS + disc + '%</span>' : '';
+    const tagHTML = optMode
+      ? '<span class="opt-tag">ОПТ</span><span class="price-ref">дроп ' + fmtPrice(p.price) + '</span>'
+      : (old && disc > 0 ? '<span class="sale-tag">' + DASH_MINUS + disc + '%</span>' : '');
     const fitRow = shoes ? '' : '<div class="card__fitrow">' + fitStripHTML(p) + '</div>';
     const openLabel = 'Открыть карточку: ' + esc(p.name) + ', ' + p.art + (hasPhotos ? ', ' + p.n + ' фото' : ', фото по запросу');
     const favOn = isFav(p.id);
@@ -324,7 +344,7 @@
       + '<h3 class="card__name"><button class="card__name-btn" type="button" data-open="' + p.id + '" tabindex="-1">' + esc(p.name) + '</button></h3>'
       + '<div class="card__sizes">' + sizeRowHTML(p) + '</div>'
       + fitRow
-      + '<div class="card__price"><strong class="price-now">' + fmtPrice(p.price) + '</strong>' + oldHTML + tagHTML + '</div>'
+      + '<div class="card__price"><strong class="price-now">' + fmtPrice(shownPrice) + '</strong>' + oldHTML + tagHTML + '</div>'
       + '<a class="btn ' + ctaClass + ' card__cta" href="' + orderLink(p) + '" target="_blank" rel="noopener" aria-label="' + ctaText + ': ' + esc(p.name) + ', ' + p.art + '"><svg class="ico" aria-hidden="true"><use href="#i-send"></use></svg><span>' + ctaText + '</span></a>'
       + '</div>'
       + '</article>';
@@ -337,6 +357,7 @@
 
   function passesBaseFilters(p, tokens, fitOn, mask) {
     if (!p.stock || !Array.isArray(p.sizes) || !p.sizes.length) return false;
+    if (isOpt() && !hasOptPrice(p)) return false;
     if (ui.brand !== 'all' && p.brand !== ui.brand) return false;
     if (ui.size !== 'all' && (!Array.isArray(p.sizes) || p.sizes.indexOf(ui.size) === -1)) return false;
     if (tokens.length) {
@@ -361,8 +382,8 @@
       }
       return passesBaseFilters(p, tokens, fitOn, mask);
     });
-    if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price || a.id - b.id);
-    else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price || a.id - b.id);
+    if (state.sort === 'price-asc') list.sort((a, b) => unitPrice(a) - unitPrice(b) || a.id - b.id);
+    else if (state.sort === 'price-desc') list.sort((a, b) => unitPrice(b) - unitPrice(a) || a.id - b.id);
     else if (state.sort === 'discount') list.sort((a, b) => discountPct(b) - discountPct(a) || discountAbs(b) - discountAbs(a) || a.id - b.id);
     else if (state.sort === 'photos') list.sort((a, b) => b.n - a.n || a.id - b.id);
     else if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
@@ -588,6 +609,46 @@
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     }
+  }
+
+  function updateModeUI() {
+    const optMode = isOpt();
+    document.body.classList.toggle('is-opt', optMode);
+    const dropTotal = PRODUCTS.filter((p) => p.stock && Array.isArray(p.sizes) && p.sizes.length).length;
+    const optTotal = PRODUCTS.filter((p) => p.stock && Array.isArray(p.sizes) && p.sizes.length && hasOptPrice(p)).length;
+    $$('[data-mode-count="drop"]').forEach((el) => { el.textContent = String(dropTotal); });
+    $$('[data-mode-count="opt"]').forEach((el) => { el.textContent = String(optTotal); });
+    $$('[data-mode]').forEach((btn) => {
+      const on = btn.dataset.mode === state.mode;
+      btn.classList.toggle('is-active', on);
+      if (btn.getAttribute('role') === 'tab') btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      else btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const banner = $('#optBanner');
+    if (banner) banner.hidden = !optMode;
+    const title = $('#catalogTitle');
+    if (title) {
+      title.innerHTML = optMode ? 'Опт <span class="accent">каталог.</span>' : 'Выбирай <span class="accent">своё.</span>';
+    }
+    const lead = $('#catalog .section-lead');
+    if (lead) {
+      lead.textContent = optMode
+        ? optTotal + ' ' + plural(optTotal, ['модель', 'модели', 'моделей']) + ' с оптовой ценой. Опт от 7 шт. (можно разные товары и модели) или по договорённости — условия подтвердим в Telegram.'
+        : dropTotal + ' ' + plural(dropTotal, ['модель', 'модели', 'моделей']) + ', ' + dropTotal + ' в наличии. Реальные размеры в наличии у каждой модели, а все фотографии сняты на складе: открывайте карточку, листайте галерею и копируйте готовое описание.';
+    }
+  }
+
+  function switchMode(mode, shouldScroll) {
+    if (MODES.indexOf(mode) === -1 || state.mode === mode) {
+      if (shouldScroll) scrollToCatalog(0);
+      return;
+    }
+    state.mode = mode;
+    saveState();
+    updateModeUI();
+    renderCatalog();
+    toast(mode === 'opt' ? 'Опт каталог · от 7 шт. (можно разные товары)' : 'Дроп каталог · цены от 1 шт.');
+    if (shouldScroll) scrollToCatalog(0);
   }
 
   function setRangeFill(range) {
@@ -958,6 +1019,21 @@
     const mobileFavBtn = $('#mobileFavBtn');
     if (headerFavBtn) headerFavBtn.addEventListener('click', openFavoritesView);
     if (mobileFavBtn) mobileFavBtn.addEventListener('click', openFavoritesView);
+
+    const topSwitch = $('#modeSwitchTop');
+    const catSwitch = $('#modeSwitchCatalog');
+    if (topSwitch) {
+      topSwitch.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-mode]');
+        if (btn) switchMode(btn.dataset.mode, true);
+      });
+    }
+    if (catSwitch) {
+      catSwitch.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-mode]');
+        if (btn) switchMode(btn.dataset.mode, false);
+      });
+    }
   }
 
   /* ---------- Тост, меню, скролл, анимации ---------- */
@@ -1250,11 +1326,14 @@
       adDetails.hidden = !p.adDesc;
     }
     if (adText) adText.textContent = p.adDesc || '';
+    const optMode = isOpt() && hasOptPrice(p);
+    const adBadge = $('.ad-desc__badge', adDetails || document);
+    if (adBadge) adBadge.textContent = optMode ? 'Для дропа' : 'Для дроперов';
     if (adCopyBtn) adCopyBtn.classList.remove('is-copied');
     if (adCopyText) adCopyText.textContent = 'Скопировать описание';
     window.clearTimeout(ui.copyTimer);
-    set('#modalPrice', fmtPrice(p.price));
-    const hasOld = !!(p.stock && p.old && p.old > p.price);
+    set('#modalPrice', fmtPrice(optMode ? p.optPrice : p.price));
+    const hasOld = !optMode && !!(p.stock && p.old && p.old > p.price);
     const oldEl = $('#modalOld');
     if (oldEl) { oldEl.hidden = !hasOld; oldEl.textContent = hasOld ? fmtPrice(p.old) : ''; }
     const discEl = $('#modalDiscount');
@@ -1262,6 +1341,13 @@
       const disc = hasOld ? discountPct(p) : 0;
       discEl.hidden = !(hasOld && disc > 0);
       discEl.textContent = DASH_MINUS + disc + '%';
+    }
+    const optTagEl = $('#modalOptTag');
+    if (optTagEl) optTagEl.hidden = !optMode;
+    const dropRefEl = $('#modalDropRef');
+    if (dropRefEl) {
+      dropRefEl.hidden = !optMode;
+      dropRefEl.textContent = optMode ? 'Дроп (1 шт.): ' + fmtPrice(p.price) : '';
     }
   }
 
@@ -1280,11 +1366,12 @@
 
   function updateModalOrder(p) {
     if (!modalOrder) return;
+    const optMode = isOpt() && hasOptPrice(p);
     modalOrder.href = orderLink(p);
     modalOrder.classList.toggle('btn--lime', !!p.stock);
     modalOrder.classList.toggle('btn--out', !p.stock);
-    if (modalOrderText) modalOrderText.textContent = p.stock ? 'Заказать в Telegram' : 'Уточнить наличие в Telegram';
-    if (modalHint) modalHint.textContent = modalHintText(p);
+    if (modalOrderText) modalOrderText.textContent = !p.stock ? 'Уточнить наличие в Telegram' : (optMode ? 'Уточнить опт в Telegram' : 'Заказать в Telegram');
+    if (modalHint) modalHint.textContent = (optMode ? 'Опт от 7 шт. (можно разные модели) или по договорённости. ' : '') + modalHintText(p);
   }
 
   function modalFitNoteText(p) {
@@ -1880,6 +1967,7 @@
     updateFitUI();
     initReveal();
     initCounters();
+    updateModeUI();
     renderCatalog();
     initLiveSync();
   }

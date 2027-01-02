@@ -37,6 +37,7 @@ jobs:
           ITEM_MAP_PART_1: ${{ secrets.ITEM_MAP_PART_1 }}
           ITEM_MAP_PART_2: ${{ secrets.ITEM_MAP_PART_2 }}
           PRICE_MARKUP: ${{ vars.PRICE_MARKUP || '400' }}
+          OPT_PRICE_MARKUP: ${{ vars.OPT_PRICE_MARKUP || '250' }}
         run: python realtime-sync/sync_stock.py
 
       - name: Commit and push if changed
