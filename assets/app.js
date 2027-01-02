@@ -336,6 +336,7 @@
   }
 
   function passesBaseFilters(p, tokens, fitOn, mask) {
+    if (!p.stock || !Array.isArray(p.sizes) || !p.sizes.length) return false;
     if (ui.brand !== 'all' && p.brand !== ui.brand) return false;
     if (ui.size !== 'all' && (!Array.isArray(p.sizes) || p.sizes.indexOf(ui.size) === -1)) return false;
     if (tokens.length) {

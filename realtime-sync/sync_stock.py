@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """
 STREET.SHOP — безопасная автосинхронизация каталога.
-1. Обновляет размеры, наличие, цены (+PRICE_MARKUP), fit и adDesc у всех привязанных моделей.
-2. Автоматически добавляет новые модели в наличии: скачивает и сжимает фото в WebP,
+1. Обновляет размеры, цены (+PRICE_MARKUP), fit и adDesc у всех моделей в наличии.
+2. Автоматически УДАЛЯЕТ модели, у которых закончилось наличие (или нет доступных размеров)
+   либо которые пропали из полного каталога поставщика — с защитным circuit breaker,
+   чисткой sync_state.json (при новом поступлении модель снова добавится) и сохранением
+   фотографий, на которые ссылается витрина index.html.
+3. Автоматически добавляет новые модели в наличии: скачивает и сжимает фото в WebP,
    генерирует чистое описание и описание для объявлений (adDesc), обновляет счётчики в index.html.
-3. Хранит соответствия в sync_state.json ТОЛЬКО в виде солёного SHA-256 хэша (MAP_SALT),
+4. Хранит соответствия в sync_state.json ТОЛЬКО в виде солёного SHA-256 хэша (MAP_SALT),
    без утечек URL, доменов, внутренних UUID или закупочных цен поставщика.
 """
 import hashlib
@@ -538,26 +542,68 @@ def load_legacy_item_map():
     return merged
 
 
+def protected_dirs_from_html():
+    protected = set()
+    if not os.path.exists(INDEX_HTML_PATH):
+        return protected
+    try:
+        with open(INDEX_HTML_PATH, encoding='utf-8') as f:
+            html = f.read()
+        for m in re.finditer(r'assets/products/([A-Za-z0-9._-]+)/', html):
+            protected.add(m.group(1))
+    except Exception:
+        pass
+    return protected
+
+
+def safe_remove_product_dir(rel_dir, protected_dirs):
+    if not isinstance(rel_dir, str) or not rel_dir.startswith('assets/products/'):
+        return False
+    dname = rel_dir.split('/', 2)[2].strip('/')
+    if not dname or '/' in dname or '\\' in dname or '..' in dname:
+        return False
+    if dname in protected_dirs:
+        return False
+    abs_root = os.path.abspath(PRODUCTS_DIR)
+    abs_dir = os.path.abspath(os.path.join(PRODUCTS_DIR, dname))
+    if os.path.dirname(abs_dir) != abs_root:
+        return False
+    if os.path.isdir(abs_dir):
+        shutil.rmtree(abs_dir, ignore_errors=True)
+        return True
+    return False
+
+
 def load_sync_state(salt):
     if os.path.exists(SYNC_STATE_PATH):
         try:
             with open(SYNC_STATE_PATH, encoding='utf-8') as f:
                 obj = json.load(f)
             if isinstance(obj, dict) and isinstance(obj.get('items'), dict):
-                return dict(obj['items']), True
+                next_id = obj.get('next_id', 0)
+                try:
+                    next_id = max(0, int(next_id))
+                except (TypeError, ValueError):
+                    next_id = 0
+                return dict(obj['items']), next_id, True
         except Exception:
             pass
     # Fallback: построить из ITEM_MAP_PART_* + salt
     if salt:
         legacy = load_legacy_item_map()
         if legacy:
-            return {hash_uid(salt, uid): art for art, uid in legacy.items()}, True
-    return {}, False
+            return {hash_uid(salt, uid): art for art, uid in legacy.items()}, 0, True
+    return {}, 0, False
 
 
-def save_sync_state(hash_to_art):
+def save_sync_state(hash_to_art, next_id):
     with open(SYNC_STATE_PATH, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump({'version': 1, 'items': hash_to_art}, f, ensure_ascii=False, indent=2)
+        json.dump(
+            {'version': 1, 'next_id': int(next_id), 'items': hash_to_art},
+            f,
+            ensure_ascii=False,
+            indent=2,
+        )
         f.write('\n')
 
 
@@ -718,7 +764,7 @@ def main():
 
     # Загружаем солёную карту хэшей (предпочтительно) или legacy ITEM_MAP_PART_*
     try:
-        hash_to_art, state_ok = load_sync_state(salt)
+        hash_to_art, state_next_id, state_ok = load_sync_state(salt)
         legacy_map = {} if (salt and hash_to_art) else load_legacy_item_map()
     except Exception:
         print('sync_skipped: map_parse_error')
@@ -756,14 +802,18 @@ def main():
     products = json.loads(m_prods.group(1))
     by_art = {p['art']: p for p in products}
     existing_brands = sorted({p['brand'] for p in products})
+    next_id = max(state_next_id, max((p['id'] for p in products), default=0) + 1)
 
     # Сопоставление существующих товаров
     staged_updates = []
     matched_arts = set()
     valid_in_stock = 0
     new_candidates = []
+    to_remove_arts = set()
+    art_to_hash = {}
 
     if salt and hash_to_art:
+        art_to_hash = {art: h for h, art in hash_to_art.items()}
         expected = len(hash_to_art)
         for uid, src in by_uid.items():
             h = hash_uid(salt, uid)
@@ -782,13 +832,17 @@ def main():
                 price = round(raw_drop) + markup
                 if price < MIN_PRICE or price > MAX_PRICE:
                     continue
-                stock = src.get('is_in_stock') is True
-                sizes = sanitize_sizes(src.get('sizes')) if stock else []
+                raw_in_stock = src.get('is_in_stock') is True
+                sizes = sanitize_sizes(src.get('sizes')) if raw_in_stock else []
+                stock = raw_in_stock and bool(sizes)
                 if stock:
                     valid_in_stock += 1
-                staged_updates.append((p, stock, sizes, price))
+                    staged_updates.append((p, stock, sizes, price))
+                else:
+                    staged_updates.append((p, False, [], price))
+                    to_remove_arts.add(art)
             else:
-                if src.get('is_in_stock') is True:
+                if src.get('is_in_stock') is True and sanitize_sizes(src.get('sizes')):
                     new_candidates.append((h, src))
     else:
         expected = len(legacy_map)
@@ -807,20 +861,44 @@ def main():
             price = round(raw_drop) + markup
             if price < MIN_PRICE or price > MAX_PRICE:
                 continue
-            stock = src.get('is_in_stock') is True
-            sizes = sanitize_sizes(src.get('sizes')) if stock else []
+            raw_in_stock = src.get('is_in_stock') is True
+            sizes = sanitize_sizes(src.get('sizes')) if raw_in_stock else []
+            stock = raw_in_stock and bool(sizes)
             if stock:
                 valid_in_stock += 1
-            staged_updates.append((p, stock, sizes, price))
+                staged_updates.append((p, stock, sizes, price))
+            else:
+                staged_updates.append((p, False, [], price))
+                to_remove_arts.add(art)
 
     # Circuit breaker: защита от пустого или битого ответа
     min_valid = max(10, int(expected * 0.65))
-    if len(staged_updates) < min_valid or (valid_in_stock == 0 and expected >= 20):
+    min_in_stock = max(10, int(expected * 0.25)) if expected >= 20 else 0
+    if len(staged_updates) < min_valid or valid_in_stock < min_in_stock:
         print(f'sync_skipped: circuit_breaker (matched={len(staged_updates)}/{expected}, in_stock={valid_in_stock})')
+        return 0
+
+    # Если привязанная модель полностью пропала из полного каталога поставщика — тоже удаляем
+    if salt and hash_to_art and len(raw_items) >= max(80, int(expected * 0.7)):
+        for art in set(hash_to_art.values()):
+            if art not in matched_arts and art in by_art:
+                to_remove_arts.add(art)
+
+    # Также убираем уже зависшие позиции без наличия/размеров
+    for p in products:
+        if not p.get('stock') or not p.get('sizes'):
+            to_remove_arts.add(p['art'])
+
+    # Защита от массового удаления при сбое API поставщика
+    max_remove = max(25, int(len(products) * 0.35))
+    if len(to_remove_arts) > max_remove:
+        print(f'sync_skipped: mass_remove_guard (remove={len(to_remove_arts)} > limit={max_remove})')
         return 0
 
     changed_existing = 0
     for p, stock, sizes, price in staged_updates:
+        if p['art'] in to_remove_arts:
+            continue
         if p['stock'] != stock or p['price'] != price or p['sizes'] != sizes:
             p['stock'] = stock
             p['sizes'] = sizes
@@ -830,32 +908,35 @@ def main():
             rebuild_ad_desc(p)
             changed_existing += 1
 
-    # Если привязанная модель полностью пропала из полного каталога поставщика — помечаем нет в наличии
+    # Удаляем товары без наличия/размеров из data.js, sync_state.json и чистим их фото
     removed_count = 0
-    if salt and hash_to_art and len(raw_items) >= max(80, int(expected * 0.7)):
-        tracked_arts = set(hash_to_art.values())
-        for art in tracked_arts:
-            if art in matched_arts:
-                continue
-            p = by_art.get(art)
-            if p and p.get('stock'):
-                p['stock'] = False
-                p['sizes'] = []
-                if p['cat'] != 'shoes':
-                    p['fit'] = 0
-                rebuild_ad_desc(p)
+    state_changed = False
+    protected_dirs = protected_dirs_from_html()
+    if to_remove_arts:
+        kept_products = []
+        for p in products:
+            art = p['art']
+            if art in to_remove_arts:
+                if not dry_run:
+                    safe_remove_product_dir(p.get('dir', ''), protected_dirs)
+                    h = art_to_hash.get(art)
+                    if h and h in hash_to_art:
+                        del hash_to_art[h]
+                        state_changed = True
                 removed_count += 1
+            else:
+                kept_products.append(p)
+        products = kept_products
+        existing_brands = sorted({p['brand'] for p in products})
 
     # Автодобавление новых моделей и скачивание оптимизированных WebP-фото
     added_new = 0
     skipped_new = 0
-    state_changed = False
     can_auto_add = bool(salt and hash_to_art and new_candidates)
 
     if can_auto_add:
         current_mb = dir_size_mb(PRODUCTS_DIR)
         used_dirs = set(os.listdir(PRODUCTS_DIR)) if os.path.isdir(PRODUCTS_DIR) else set()
-        next_id = max((p['id'] for p in products), default=0) + 1
 
         if current_mb >= MAX_REPO_PHOTOS_MB:
             print(f'new_items_paused: repo_photos_limit ({current_mb:.1f} MB >= {MAX_REPO_PHOTOS_MB} MB)')
@@ -875,6 +956,9 @@ def main():
                     continue
 
                 sizes = sanitize_sizes(src.get('sizes'))
+                if not sizes:
+                    skipped_new += 1
+                    continue
                 name = clean_name(src.get('name'))
                 cat = detect_cat(name, src.get('category'))
                 brand = detect_brand(name, existing_brands)
@@ -934,7 +1018,7 @@ def main():
                 next_id += 1
 
     if dry_run:
-        print(f'dry_run_summary: updated={changed_existing}, removed={removed_count}, new={added_new}, skipped_new={skipped_new}')
+        print(f'dry_run_summary: updated={changed_existing}, removed={removed_count}, new={added_new}, skipped_new={skipped_new}, next_id={next_id}')
         return 0
 
     if changed_existing == 0 and removed_count == 0 and added_new == 0:
@@ -947,8 +1031,8 @@ def main():
     meta['inStock'] = new_in_stock
     meta['photos'] = sum(int(p.get('n', 0)) for p in products)
     meta['brands'] = len({p['brand'] for p in products})
-    meta['priceFrom'] = min(prices)
-    meta['priceTo'] = max(prices)
+    meta['priceFrom'] = min(prices) if prices else 0
+    meta['priceTo'] = max(prices) if prices else 0
 
     out_lines = [
         '/* STREET.SHOP (ST.SHOP) — публичные данные каталога.',
@@ -971,7 +1055,7 @@ def main():
 
     html_updated = update_index_html_all_counts(meta)
     if state_changed:
-        save_sync_state(hash_to_art)
+        save_sync_state(hash_to_art, next_id)
 
     print(
         f'sync_ok: updated={changed_existing}, removed={removed_count}, '
