@@ -315,8 +315,8 @@
     } else {
       mediaInner = '<span class="card__placeholder">'
         + '<span class="card__placeholder-icon"><svg class="ico" aria-hidden="true"><use href="#i-image"></use></svg></span>'
-        + '<strong>Фото по запросу в Telegram</strong>'
-        + '<span class="card__placeholder-text">Пришлём реальные снимки перед заказом</span>'
+        + '<strong>Скоро закончим фотосет</strong>'
+        + '<span class="card__placeholder-text">Живые фото появятся совсем скоро — заказать можно уже сейчас</span>'
         + '</span>';
     }
     const photosBadge = hasPhotos
@@ -328,7 +328,7 @@
       ? '<span class="opt-tag">ОПТ</span><span class="price-ref">дроп ' + fmtPrice(p.price) + '</span>'
       : (old && disc > 0 ? '<span class="sale-tag">' + DASH_MINUS + disc + '%</span>' : '');
     const fitRow = shoes ? '' : '<div class="card__fitrow">' + fitStripHTML(p) + '</div>';
-    const openLabel = 'Открыть карточку: ' + esc(p.name) + ', ' + p.art + (hasPhotos ? ', ' + p.n + ' фото' : ', фото по запросу');
+    const openLabel = 'Открыть карточку: ' + esc(p.name) + ', ' + p.art + (hasPhotos ? ', ' + p.n + ' фото' : ', скоро закончим фотосет');
     const favOn = isFav(p.id);
     const favBtn = '<button class="card__fav' + (favOn ? ' is-fav' : '') + '" type="button" data-fav="' + p.id + '" aria-pressed="' + (favOn ? 'true' : 'false') + '" aria-label="' + (favOn ? 'Убрать из избранного: ' : 'Добавить в избранное: ') + esc(p.name) + '"><svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg></button>';
 
@@ -1233,7 +1233,7 @@
       galleryTrack.style.transition = 'none';
       galleryTrack.style.transform = 'translate3d(0, 0, 0)';
       if (galleryThumbs) { galleryThumbs.innerHTML = ''; galleryThumbs.hidden = true; }
-      if (galleryCounter) galleryCounter.textContent = 'Фото по запросу';
+      if (galleryCounter) galleryCounter.textContent = 'Скоро закончим фотосет';
       if (galleryDownload) {
         galleryDownload.hidden = true;
         galleryDownload.removeAttribute('href');

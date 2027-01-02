@@ -870,9 +870,9 @@ def main():
                 opt_price = calc_opt_price(src, opt_markup) if stock else None
                 if stock:
                     valid_in_stock += 1
-                    staged_updates.append((p, stock, sizes, price, opt_price))
+                    staged_updates.append((p, stock, sizes, price, opt_price, src))
                 else:
-                    staged_updates.append((p, False, [], price, None))
+                    staged_updates.append((p, False, [], price, None, src))
                     to_remove_arts.add(art)
             else:
                 if src.get('is_in_stock') is True and sanitize_sizes(src.get('sizes')):
@@ -900,9 +900,9 @@ def main():
             opt_price = calc_opt_price(src, opt_markup) if stock else None
             if stock:
                 valid_in_stock += 1
-                staged_updates.append((p, stock, sizes, price, opt_price))
+                staged_updates.append((p, stock, sizes, price, opt_price, src))
             else:
-                staged_updates.append((p, False, [], price, None))
+                staged_updates.append((p, False, [], price, None, src))
                 to_remove_arts.add(art)
 
     # Circuit breaker: защита от пустого или битого ответа
@@ -930,9 +930,12 @@ def main():
         return 0
 
     changed_existing = 0
-    for p, stock, sizes, price, opt_price in staged_updates:
+    backfilled_items = 0
+    current_mb_cache = None
+    for p, stock, sizes, price, opt_price, src in staged_updates:
         if p['art'] in to_remove_arts:
             continue
+        item_changed = False
         cur_opt = p.get('optPrice')
         if p['stock'] != stock or p['price'] != price or p['sizes'] != sizes or cur_opt != opt_price:
             p['stock'] = stock
@@ -945,6 +948,30 @@ def main():
             if p['cat'] != 'shoes':
                 p['fit'] = calc_fit(p['cat'], stock, sizes)
             rebuild_ad_desc(p)
+            item_changed = True
+
+        # Автодокачка фото, если у существующего товара было 0 фото, а поставщик их загрузил
+        sup_photos = [u for u in (src.get('photo_urls') or []) if isinstance(u, str) and u.startswith('https://')]
+        if int(p.get('n', 0)) == 0 and sup_photos:
+            if current_mb_cache is None:
+                current_mb_cache = dir_size_mb(PRODUCTS_DIR)
+            if current_mb_cache < MAX_REPO_PHOTOS_MB:
+                rel_dir = p.get('dir', '')
+                if isinstance(rel_dir, str) and rel_dir.startswith('assets/products/'):
+                    dname = rel_dir.split('/', 2)[2].strip('/')
+                    abs_dir = os.path.abspath(os.path.join(PRODUCTS_DIR, dname))
+                    if dname and '/' not in dname and '\\' not in dname and '..' not in dname and os.path.dirname(abs_dir) == os.path.abspath(PRODUCTS_DIR):
+                        if dry_run:
+                            print(f'dry_run_backfill: {p["art"]} | photos={len(sup_photos)}')
+                            backfilled_items += 1
+                            item_changed = True
+                        else:
+                            saved_n, ok_photos = download_item_photos(sup_photos, abs_dir, proxy_base)
+                            if ok_photos and saved_n > 0:
+                                p['n'] = saved_n
+                                backfilled_items += 1
+                                item_changed = True
+        if item_changed:
             changed_existing += 1
 
     # Удаляем товары без наличия/размеров из data.js, sync_state.json и чистим их фото
@@ -1060,7 +1087,7 @@ def main():
                 next_id += 1
 
     if dry_run:
-        print(f'dry_run_summary: updated={changed_existing}, removed={removed_count}, new={added_new}, skipped_new={skipped_new}, next_id={next_id}')
+        print(f'dry_run_summary: updated={changed_existing}, backfilled={backfilled_items}, removed={removed_count}, new={added_new}, skipped_new={skipped_new}, next_id={next_id}')
         return 0
 
     if changed_existing == 0 and removed_count == 0 and added_new == 0:
@@ -1104,7 +1131,7 @@ def main():
         save_sync_state(hash_to_art, next_id)
 
     print(
-        f'sync_ok: updated={changed_existing}, removed={removed_count}, '
+        f'sync_ok: updated={changed_existing}, backfilled={backfilled_items}, removed={removed_count}, '
         f'added_new={added_new}, skipped_new={skipped_new}, '
         f'total={meta["total"]}, in_stock={new_in_stock}, photos={meta["photos"]}, html_updated={html_updated}'
     )
